@@ -1,9 +1,11 @@
 package com.artbrain;
 
+import com.artbrain.config.LlmProperties;
 import com.artbrain.dao.UserDetailsServiceDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.server.ErrorPage;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.boot.web.servlet.server.ConfigurableServletWebServerFactory;
@@ -11,12 +13,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import javax.sql.DataSource;
 
 @SpringBootApplication
+@EnableConfigurationProperties(LlmProperties.class)
 public class Application implements WebMvcConfigurer {
 
   @Autowired
@@ -30,6 +34,11 @@ public class Application implements WebMvcConfigurer {
   @Bean
   public UserDetailsService userDetailsService() {
     return new UserDetailsServiceDAO();
+  }
+
+  @Bean
+  public RestTemplate restTemplate() {
+    return new RestTemplate();
   }
 
   @Override

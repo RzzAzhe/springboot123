@@ -20,9 +20,10 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
   @Override
   protected void configure(HttpSecurity http) throws Exception {
       http
+          .csrf().disable()
           .authorizeRequests()
             //static resources configuration
-            .antMatchers("/resources/**", "/webjars/**", "/img/**").permitAll()
+            .antMatchers("/resources/**", "/webjars/**", "/img/**", "/css/**", "/js/**").permitAll()
             //login page and registration end-point
             .antMatchers("/login", "/registration").permitAll()
             //all other requests
