@@ -96,7 +96,11 @@ public class LlmService {
         }
     }
 
-    public void clearHistory(String username) {
+    public void clearCurrentSession() {
+        conversationHistory.clear();
+    }
+
+    public void clearAllHistory(String username) {
         conversationHistory.clear();
         if (username != null && !username.isEmpty()) {
             chatHistoryDAO.deleteChatHistoryByUsername(username);

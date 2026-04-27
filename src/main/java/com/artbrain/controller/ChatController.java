@@ -55,13 +55,22 @@ public class ChatController {
         }
     }
 
-    @PostMapping("/clear")
-    public ResponseEntity<Map<String, Object>> clearHistory() {
-        String username = getCurrentUsername();
-        llmService.clearHistory(username);
+    @PostMapping("/clear-session")
+    public ResponseEntity<Map<String, Object>> clearCurrentSession() {
+        llmService.clearCurrentSession();
         Map<String, Object> response = new HashMap<>();
         response.put("success", true);
-        response.put("message", "对话历史已清除");
+        response.put("message", "当前会话已清除");
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/clear-all")
+    public ResponseEntity<Map<String, Object>> clearAllHistory() {
+        String username = getCurrentUsername();
+        llmService.clearAllHistory(username);
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", true);
+        response.put("message", "所有历史对话已清除");
         return ResponseEntity.ok(response);
     }
 

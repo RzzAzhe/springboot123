@@ -121,9 +121,9 @@ function formatMessage(message) {
 }
 
 function clearChatHistory() {
-    if (confirm('确定要清除所有对话历史吗？')) {
+    if (confirm('确定要清除当前会话吗？历史对话记录将被保留。')) {
         $.ajax({
-            url: '/api/chat/clear',
+            url: '/api/chat/clear-session',
             type: 'POST',
             success: function(response) {
                 var chatMessages = document.getElementById('chatMessages');
@@ -131,13 +131,13 @@ function clearChatHistory() {
                     <div class="chat-message assistant-message">
                         <div class="message-avatar">🤖</div>
                         <div class="message-content">
-                            对话历史已清除。您好！我是 Spring Boot 智能助手。我可以帮助您解答关于 Spring Boot 的各种问题，包括配置、开发、部署等方面。请问有什么可以帮助您的吗？
+                            当前会话已清除。您好！我是 Spring Boot 智能助手。我可以帮助您解答关于 Spring Boot 的各种问题，包括配置、开发、部署等方面。请问有什么可以帮助您的吗？
                         </div>
                     </div>
                 `;
             },
             error: function() {
-                alert('清除对话历史时出现错误');
+                alert('清除当前会话时出现错误');
             }
         });
     }
