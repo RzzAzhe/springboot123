@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title>历史对话 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <div class="container-fluid">
+        <ul class="navbar-header pull-right">
+            <a name="header" href="/" class="navbar-brand"><span class="glyphicon glyphicon-home"></span> 首页</a>
+            <a name="header" href="profile" class="navbar-brand"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+            <a name="header" href="logout" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+        </ul>
+    </div>
+</nav>
+<div class="container">
+    <h2 class="centered">历史对话记录</h2>
+    
+    <div class="chat-container" style="height: 600px;">
+        <div class="chat-header">
+            <span class="chat-title">📜 历史对话记录</span>
+            <button class="chat-clear-btn" onclick="clearHistory()">清除历史</button>
+        </div>
+        <div class="chat-messages" id="historyMessages">
+            <div class="chat-message assistant-message">
+                <div class="message-avatar">⏳</div>
+                <div class="message-content">
+                    正在加载历史对话记录...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script src="../static/js/chat-history.js" th:src="@{js/chat-history.js}"></script>
+</html>

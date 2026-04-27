@@ -9,4 +9,9 @@ public interface Queries {
   String LOAD_ALL_USERS = "SELECT*FROM users;";
   String LOAD_USER_BY_USERNAME = "SELECT*FROM users WHERE username=?;";
 
+  //chat history table
+  String INSERT_CHAT_HISTORY = "INSERT INTO chat_history (username, role, content) VALUES (?,?,?);";
+  String LOAD_CHAT_HISTORY_BY_USERNAME = "SELECT * FROM chat_history WHERE username=? ORDER BY created_at ASC;";
+  String DELETE_CHAT_HISTORY_BY_USERNAME = "DELETE FROM chat_history WHERE username=?;";
+
 }

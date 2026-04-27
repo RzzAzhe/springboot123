@@ -1,6 +1,7 @@
 package com.artbrain.service;
 
 import com.artbrain.config.LlmProperties;
+import com.artbrain.dao.ChatHistoryDAO;
 import com.artbrain.dto.ChatCompletionRequest;
 import com.artbrain.dto.ChatCompletionResponse;
 import com.artbrain.dto.ChatMessage;
@@ -35,9 +36,12 @@ public class LlmService {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Autowired
+    private ChatHistoryDAO chatHistoryDAO;
+
     private List<ChatMessage> conversationHistory = new ArrayList<>();
 
-    public String chat(String userMessage) {
+    public String chat(String userMessage, String username) {
         if (!llmProperties.isConfigured()) {
             return "抱歉，大模型服务尚未配置。请在 application.properties 文件中填入您的 Kimi API Key。";
         }
@@ -47,6 +51,10 @@ public class LlmService {
         }
 
         conversationHistory.add(new ChatMessage("user", userMessage));
+        
+        if (username != null && !username.isEmpty()) {
+            chatHistoryDAO.saveChatHistory(username, "user", userMessage);
+        }
 
         try {
             String url = llmProperties.getBaseUrl() + "/chat/completions";
@@ -71,6 +79,11 @@ public class LlmService {
             if (response.getBody() != null && response.getBody().getChoices() != null && !response.getBody().getChoices().isEmpty()) {
                 ChatMessage assistantMessage = response.getBody().getChoices().get(0).getMessage();
                 conversationHistory.add(assistantMessage);
+                
+                if (username != null && !username.isEmpty()) {
+                    chatHistoryDAO.saveChatHistory(username, "assistant", assistantMessage.getContent());
+                }
+                
                 return assistantMessage.getContent();
             } else {
                 logger.error("API 返回的响应格式不正确: {}", response);
@@ -83,7 +96,23 @@ public class LlmService {
         }
     }
 
-    public void clearHistory() {
+    public void clearHistory(String username) {
         conversationHistory.clear();
+        if (username != null && !username.isEmpty()) {
+            chatHistoryDAO.deleteChatHistoryByUsername(username);
+        }
+    }
+
+    public List<ChatMessage> loadHistoryFromDatabase(String username) {
+        List<com.artbrain.entity.ChatHistory> historyList = chatHistoryDAO.loadChatHistoryByUsername(username);
+        List<ChatMessage> messages = new ArrayList<>();
+        
+        messages.add(new ChatMessage("system", SYSTEM_PROMPT));
+        
+        for (com.artbrain.entity.ChatHistory history : historyList) {
+            messages.add(new ChatMessage(history.getRole(), history.getContent()));
+        }
+        
+        return messages;
     }
 }
