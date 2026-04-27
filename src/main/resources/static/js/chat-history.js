@@ -92,7 +92,7 @@ function formatMessage(message) {
 function clearHistory() {
     if (confirm('确定要清除所有历史对话记录吗？此操作不可恢复。')) {
         $.ajax({
-            url: '/api/chat/clear',
+            url: '/api/chat/clear-all',
             type: 'POST',
             success: function(response) {
                 loadHistory();
