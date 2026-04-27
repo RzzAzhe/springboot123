@@ -36,4 +36,9 @@ public class UserController {
   public String loginPage() {
     return "login";
   }
+
+  @RequestMapping(value = "/chat-history", method = RequestMethod.GET)
+  public String chatHistoryPage() {
+    return "chat-history";
+  }
 }
