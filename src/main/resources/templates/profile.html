@@ -24,28 +24,84 @@
     </div>
 </nav>
 <div class="container">
-    <div class="row vertical-offset-100">
-        <div class="col-md-6 col-md-offset-3">
+    <h2 class="centered">个人信息中心</h2>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="panel panel-default" style="height: 300px;">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-user"></span> 基本信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px;">
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-md-4"><strong>用户名</strong></div>
+                        <div class="col-md-8">
+                            <span class="label label-primary" style="font-size: 16px; padding: 8px 16px;" sec:authentication="name"></span>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-md-4"><strong>角色</strong></div>
+                        <div class="col-md-8">
+                            <span sec:authorize="hasRole('ROLE_ADMIN')">
+                                <span class="label label-danger" style="font-size: 16px; padding: 8px 16px;">管理员</span>
+                            </span>
+                            <span sec:authorize="hasRole('ROLE_USER')">
+                                <span class="label label-success" style="font-size: 16px; padding: 8px 16px;">普通用户</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="panel panel-default" style="height: 300px;">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-stats"></span> 统计信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px; text-align: center;">
+                    <div style="margin-bottom: 30px;">
+                        <h4>对话轮数</h4>
+                        <div style="font-size: 60px; font-weight: bold; color: #667eea;">
+                            <span th:text="${chatCount}">0</span>
+                        </div>
+                        <p style="color: #777; margin-top: 10px;">次与智能助手的对话</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-md-12">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h3 class="panel-title">个人信息</h3>
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-info-sign"></span> 功能介绍</h3>
                 </div>
-                <div class="panel-body">
-                    <table class="table table-striped">
-                        <tbody>
-                            <tr>
-                                <td><strong>用户名</strong></td>
-                                <td><span sec:authentication="name"></span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>角色</strong></td>
-                                <td>
-                                    <span sec:authorize="hasRole('ROLE_ADMIN')">管理员</span>
-                                    <span sec:authorize="hasRole('ROLE_USER')">普通用户</span>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="panel-body" style="padding: 30px;">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div style="text-align: center; padding: 20px;">
+                                <span class="glyphicon glyphicon-comment" style="font-size: 48px; color: #667eea;"></span>
+                                <h4 style="margin-top: 20px;">智能助手</h4>
+                                <p style="color: #777;">在首页与Spring Boot智能助手对话，获取技术支持和解答</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="text-align: center; padding: 20px;">
+                                <span class="glyphicon glyphicon-book" style="font-size: 48px; color: #667eea;"></span>
+                                <h4 style="margin-top: 20px;">历史对话</h4>
+                                <p style="color: #777;">查看所有与智能助手的历史对话记录，随时回顾</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="text-align: center; padding: 20px;">
+                                <span class="glyphicon glyphicon-education" style="font-size: 48px; color: #667eea;"></span>
+                                <h4 style="margin-top: 20px;">课程学习</h4>
+                                <p style="color: #777;">通过购买课程，深入学习Spring Boot技术</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

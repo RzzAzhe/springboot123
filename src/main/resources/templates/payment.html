@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title>支付页面 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <div class="container-fluid">
+        <ul class="navbar-header pull-right">
+            <a name="header" href="/" class="navbar-brand"><span class="glyphicon glyphicon-home"></span> 首页</a>
+            <a name="header" href="profile" class="navbar-brand"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+            <a name="header" href="chat-history" class="navbar-brand"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+            <a name="header" href="logout" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+        </ul>
+    </div>
+</nav>
+<div class="container">
+    <h2 class="centered">确认订单并支付</h2>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-shopping-cart"></span> 订单信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px;">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="panel panel-default" style="border: 2px solid #667eea; border-radius: 10px;">
+                                <div class="panel-body" style="padding: 20px;">
+                                    <div class="row">
+                                        <div class="col-md-2" style="text-align: center;">
+                                            <span class="glyphicon glyphicon-education" style="font-size: 48px; color: #667eea;"></span>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <h4 style="font-weight: bold; color: #333;">Spring Boot 从入门到精通实战课程</h4>
+                                            <p style="color: #777; margin-top: 10px;">
+                                                <span class="glyphicon glyphicon-time"></span> 课程时长：50+ 小时 &nbsp;&nbsp;
+                                                <span class="glyphicon glyphicon-folder-open"></span> 项目案例：100+ 个
+                                            </p>
+                                        </div>
+                                        <div class="col-md-2" style="text-align: right;">
+                                            <span style="font-size: 24px; font-weight: bold; color: #667eea;">¥299</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel panel-default" style="margin-top: 20px;">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-user"></span> 学生信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px;">
+                    <table class="table table-striped" style="margin-bottom: 0;">
+                        <tbody>
+                            <tr>
+                                <td style="width: 120px;"><strong>姓名</strong></td>
+                                <td><span th:text="${studentInfo.name}">张三</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>手机号</strong></td>
+                                <td><span th:text="${studentInfo.phone}">13800138000</span></td>
+                            </tr>
+                            <tr th:if="${studentInfo.email != null and !studentInfo.email.isEmpty()}">
+                                <td><strong>邮箱</strong></td>
+                                <td><span th:text="${studentInfo.email}">example@email.com</span></td>
+                            </tr>
+                            <tr th:if="${studentInfo.school != null and !studentInfo.school.isEmpty()}">
+                                <td><strong>学校/公司</strong></td>
+                                <td><span th:text="${studentInfo.school}">某某大学</span></td>
+                            </tr>
+                            <tr th:if="${studentInfo.major != null and !studentInfo.major.isEmpty()}">
+                                <td><strong>专业/职位</strong></td>
+                                <td><span th:text="${studentInfo.major}">计算机科学与技术</span></td>
+                            </tr>
+                            <tr th:if="${studentInfo.remark != null and !studentInfo.remark.isEmpty()}">
+                                <td><strong>备注</strong></td>
+                                <td><span th:text="${studentInfo.remark}">无</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="text-right" style="margin-top: 20px;">
+                        <a href="/buy-course" class="btn btn-default">
+                            <span class="glyphicon glyphicon-edit"></span> 修改信息
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="panel panel-default" style="border: 2px solid #667eea;">
+                <div class="panel-heading" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-credit-card"></span> 支付信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 25px;">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <h4 style="color: #777; margin-bottom: 10px;">应付金额</h4>
+                        <span style="font-size: 48px; font-weight: bold; color: #667eea;">¥299</span>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 20px; font-weight: bold;">选择支付方式</h4>
+                    
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
+                            <input type="radio" name="paymentMethod" value="alipay" checked style="margin-right: 10px;">
+                            <span class="glyphicon glyphicon-credit-card" style="font-size: 24px; color: #108ee9; vertical-align: middle; margin-right: 10px;"></span>
+                            <span style="font-size: 16px; font-weight: bold;">支付宝</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
+                            <input type="radio" name="paymentMethod" value="wechat" style="margin-right: 10px;">
+                            <span class="glyphicon glyphicon-comment" style="font-size: 24px; color: #09bb07; vertical-align: middle; margin-right: 10px;"></span>
+                            <span style="font-size: 16px; font-weight: bold;">微信支付</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
+                            <input type="radio" name="paymentMethod" value="unionpay" style="margin-right: 10px;">
+                            <span class="glyphicon glyphicon-credit-card" style="font-size: 24px; color: #d43f3a; vertical-align: middle; margin-right: 10px;"></span>
+                            <span style="font-size: 16px; font-weight: bold;">银联支付</span>
+                        </label>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-lg btn-block" style="padding: 15px; font-size: 18px;" onclick="alert('支付功能演示：订单已提交，支付金额 ¥299');">
+                        <span class="glyphicon glyphicon-lock"></span> 立即支付
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <p style="color: #999; font-size: 12px;">
+                            <span class="glyphicon glyphicon-lock"></span> 支付安全由银联保障
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('input[name="paymentMethod"]').change(function() {
+            $('.radio').css('border-color', '#e0e0e0');
+            $(this).closest('.radio').css('border-color', '#667eea');
+        });
+        
+        $('input[name="paymentMethod"]:checked').closest('.radio').css('border-color', '#667eea');
+    });
+</script>
+</html>

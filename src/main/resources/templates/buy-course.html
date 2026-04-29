@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title>购买课程 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <div class="container-fluid">
+        <ul class="navbar-header pull-right">
+            <a name="header" href="/" class="navbar-brand"><span class="glyphicon glyphicon-home"></span> 首页</a>
+            <a name="header" href="profile" class="navbar-brand"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+            <a name="header" href="chat-history" class="navbar-brand"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+            <a name="header" href="logout" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+        </ul>
+    </div>
+</nav>
+<div class="container">
+    <h2 class="centered">Spring Boot 精品课程</h2>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-education"></span> 课程信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px;">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h3 style="color: #667eea; font-weight: bold;">Spring Boot 从入门到精通实战课程</h3>
+                            <p style="font-size: 16px; color: #555; line-height: 1.8; margin-top: 15px;">
+                                本课程专为想快速掌握 Spring Boot 开发的学员设计，从基础入门到高级实战，
+                                全面覆盖 Spring Boot 的核心功能和最佳实践。通过大量实战项目案例，
+                                帮助学员快速构建生产级别的 Spring Boot 应用。
+                            </p>
+                            <div class="row" style="margin-top: 25px;">
+                                <div class="col-md-6">
+                                    <div class="panel panel-default" style="border: 1px solid #e0e0e0;">
+                                        <div class="panel-body" style="text-align: center;">
+                                            <span class="glyphicon glyphicon-time" style="font-size: 36px; color: #667eea;"></span>
+                                            <h4 style="margin-top: 10px;">课程时长</h4>
+                                            <p style="color: #777;">50+ 小时</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="panel panel-default" style="border: 1px solid #e0e0e0;">
+                                        <div class="panel-body" style="text-align: center;">
+                                            <span class="glyphicon glyphicon-folder-open" style="font-size: 36px; color: #667eea;"></span>
+                                            <h4 style="margin-top: 10px;">项目案例</h4>
+                                            <p style="color: #777;">100+ 个</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="panel panel-primary" style="border: 2px solid #667eea;">
+                                <div class="panel-heading" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <h3 class="panel-title" style="text-align: center;">限时优惠</h3>
+                                </div>
+                                <div class="panel-body" style="text-align: center; padding: 30px;">
+                                    <div style="margin-bottom: 15px;">
+                                        <span style="font-size: 48px; font-weight: bold; color: #667eea;">¥299</span>
+                                    </div>
+                                    <div style="margin-bottom: 20px;">
+                                        <span style="color: #999; text-decoration: line-through; font-size: 18px;">原价 ¥599</span>
+                                    </div>
+                                    <div style="background-color: #fff3f3; padding: 10px; border-radius: 10px;">
+                                        <p style="color: #dc3545; margin: 0;">
+                                            <span class="glyphicon glyphicon-bell"></span> 优惠即将结束
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-user"></span> 填写学生信息</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px;">
+                    <form id="studentForm" th:action="@{/buy-course}" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="name"><span class="glyphicon glyphicon-user"></span> 姓名 <span style="color: red;">*</span></label>
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="请输入您的姓名" required/>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="phone"><span class="glyphicon glyphicon-phone"></span> 手机号 <span style="color: red;">*</span></label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="请输入您的手机号" required/>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email"><span class="glyphicon glyphicon-envelope"></span> 邮箱</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="请输入您的邮箱"/>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="school"><span class="glyphicon glyphicon-education"></span> 学校/公司</label>
+                                    <input type="text" class="form-control" id="school" name="school" placeholder="请输入您的学校或公司名称"/>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="major"><span class="glyphicon glyphicon-book"></span> 专业/职位</label>
+                                    <input type="text" class="form-control" id="major" name="major" placeholder="请输入您的专业或职位"/>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="remark"><span class="glyphicon glyphicon-comment"></span> 备注</label>
+                                    <input type="text" class="form-control" id="remark" name="remark" placeholder="其他需要说明的信息"/>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row" style="margin-top: 30px;">
+                            <div class="col-md-12 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg" style="padding: 15px 50px; font-size: 18px;">
+                                    <span class="glyphicon glyphicon-check"></span> 报名
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+</html>

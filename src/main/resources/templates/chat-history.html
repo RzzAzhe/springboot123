@@ -26,16 +26,68 @@
 <div class="container">
     <h2 class="centered">历史对话记录</h2>
     
-    <div class="chat-container" style="height: 600px;">
-        <div class="chat-header">
-            <span class="chat-title">📜 历史对话记录</span>
-            <button class="chat-clear-btn" onclick="clearHistory()">清除历史</button>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-education"></span> 课程中心</h3>
+                </div>
+                <div class="panel-body" style="padding: 20px;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <span class="glyphicon glyphicon-book" style="font-size: 48px; color: #667eea;"></span>
+                        <h4 style="margin-top: 15px;">Spring Boot 精品课程</h4>
+                        <p style="color: #777; font-size: 12px;">从零开始，快速掌握Spring Boot开发</p>
+                    </div>
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <span style="font-size: 36px; font-weight: bold; color: #667eea;">¥299</span>
+                        <span style="color: #999; text-decoration: line-through;">¥599</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="location.href='/buy-course'">
+                        <span class="glyphicon glyphicon-shopping-cart"></span> 购买课程
+                    </button>
+                </div>
+            </div>
+            
+            <div class="panel panel-default" style="margin-top: 20px;">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-star"></span> 课程亮点</h3>
+                </div>
+                <div class="panel-body">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;">
+                            <span class="glyphicon glyphicon-ok" style="color: #5cb85c;"></span> 
+                            100+ 实战项目案例
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <span class="glyphicon glyphicon-ok" style="color: #5cb85c;"></span> 
+                            一对一在线答疑
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <span class="glyphicon glyphicon-ok" style="color: #5cb85c;"></span> 
+                            终身免费更新
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <span class="glyphicon glyphicon-ok" style="color: #5cb85c;"></span> 
+                            学习社群交流
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
-        <div class="chat-messages" id="historyMessages">
-            <div class="chat-message assistant-message">
-                <div class="message-avatar">⏳</div>
-                <div class="message-content">
-                    正在加载历史对话记录...
+        
+        <div class="col-md-9">
+            <div class="chat-container" style="height: 600px; margin-top: 0;">
+                <div class="chat-header">
+                    <span class="chat-title">📜 历史对话记录</span>
+                    <button class="chat-clear-btn" onclick="clearHistory()">清除历史</button>
+                </div>
+                <div class="chat-messages" id="historyMessages">
+                    <div class="chat-message assistant-message">
+                        <div class="message-avatar">⏳</div>
+                        <div class="message-content">
+                            正在加载历史对话记录...
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -30,4 +30,8 @@ public class ChatHistoryDAO {
     jdbcTemplate.update(Queries.DELETE_CHAT_HISTORY_BY_USERNAME, username);
   }
 
+  public int countUserMessages(String username) {
+    return jdbcTemplate.queryForObject(Queries.COUNT_CHAT_HISTORY_BY_USERNAME, Integer.class, username);
+  }
+
 }
