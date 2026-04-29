@@ -13,5 +13,6 @@ public interface Queries {
   String INSERT_CHAT_HISTORY = "INSERT INTO chat_history (username, role, content) VALUES (?,?,?);";
   String LOAD_CHAT_HISTORY_BY_USERNAME = "SELECT * FROM chat_history WHERE username=? ORDER BY created_at ASC;";
   String DELETE_CHAT_HISTORY_BY_USERNAME = "DELETE FROM chat_history WHERE username=?;";
+  String COUNT_CHAT_HISTORY_BY_USERNAME = "SELECT COUNT(*) FROM chat_history WHERE username=? AND role='user';";
 
 }
