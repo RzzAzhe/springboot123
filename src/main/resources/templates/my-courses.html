@@ -51,23 +51,13 @@
       th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
 <nav class="navbar">
     <div class="container-fluid">
-        <ul class="navbar-header pull-right" style="list-style: none; padding: 0; margin: 0;">
-            <li style="display: inline-block; margin: 0; padding: 0;">
-                <a name="header" href="/" class="navbar-brand" style="display: inline-block;"><span class="glyphicon glyphicon-home"></span> 首页</a>
-            </li>
-            <li style="display: inline-block; margin: 0; padding: 0;">
-                <a name="header" href="profile" class="navbar-brand" style="display: inline-block;"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
-            </li>
-            <li style="display: inline-block; margin: 0; padding: 0;">
-                <a name="header" href="chat-history" class="navbar-brand" style="display: inline-block;"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
-            </li>
-            <li style="display: inline-block; margin: 0; padding: 0;">
-                <a name="header" href="my-courses" class="navbar-brand" style="display: inline-block;"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
-            </li>
-            <li style="display: inline-block; margin: 0; padding: 0;">
-                <a name="header" href="logout" class="navbar-brand" style="display: inline-block;"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
-            </li>
-        </ul>
+        <div class="navbar-links">
+            <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
+            <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+            <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+            <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+            <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+        </div>
     </div>
 </nav>
 <div class="container">
@@ -165,7 +155,7 @@
                     <div th:each="course, status : ${courses}" class="course-button">
                         <button type="button" class="btn btn-primary btn-lg btn-block" 
                                 data-toggle="collapse" 
-                                th:data-target="'#' + 'collapse' + ${course.id}">
+                                th:attr="data-target='#collapse' + ${course.id}">
                             <span class="glyphicon glyphicon-book"></span>
                             <span th:text="${course.name}">课程名称</span>
                             <span class="caret" style="float: right; margin-top: 8px;"></span>
@@ -177,21 +167,28 @@
                                         <a th:each="chapter : ${course.chapters}" 
                                            th:href="@{/course-detail/{chapterId}(chapterId=${chapter.id})}"
                                            class="list-group-item"
-                                           style="border-left: none; border-right: none; border-radius: 0; cursor: pointer;">
-                                            <span class="badge" style="background-color: #667eea;">
+                                           style="border-left: none; border-right: none; border-radius: 0; cursor: pointer; display: block;">
+                                            <span class="badge" style="background-color: #667eea; display: inline-block; margin-right: 10px;">
                                                 <span class="glyphicon glyphicon-play"></span>
                                             </span>
-                                            <strong>
-                                                <span th:text="'第' + ${chapter.sortOrder} + '章'">第1章</span>
+                                            <strong style="display: inline-block;">
+                                                <span th:text="'第' + ${chapter.sortOrder} + '章 '">第1章</span>
                                             </strong>
-                                            <span th:text="${chapter.name}" style="margin-left: 10px;">章节名称</span>
+                                            <span th:text="${chapter.name}" style="display: inline-block;">章节名称</span>
                                             <p th:if="${chapter.description != null and !chapter.description.isEmpty()}" 
-                                               style="color: #777; margin: 5px 0 0 0; font-size: 12px;"
+                                               style="color: #777; margin: 5px 0 0 0; font-size: 12px; padding-left: 40px;"
                                                th:text="${chapter.description}">章节描述</p>
                                         </a>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${courses == null or courses.isEmpty()}">
+                        <div class="alert alert-info" style="margin-bottom: 0;">
+                            <span class="glyphicon glyphicon-info-sign"></span>
+                            暂无课程数据，请确保数据库中已添加课程信息。
                         </div>
                     </div>
                 </div>
