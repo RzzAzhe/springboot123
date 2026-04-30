@@ -8,6 +8,8 @@ public class User {
 
   private String role;
 
+  private boolean isPaid;
+
   public String getUsername() {
     return username;
   }
@@ -30,6 +32,14 @@ public class User {
 
   public void setRole(String role) {
     this.role = role;
+  }
+
+  public boolean isPaid() {
+    return isPaid;
+  }
+
+  public void setPaid(boolean paid) {
+    isPaid = paid;
   }
 
 }

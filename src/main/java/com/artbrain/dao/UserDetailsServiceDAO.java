@@ -122,4 +122,8 @@ public class UserDetailsServiceDAO implements UserDetailsService {
     jdbcTemplate.update(Queries.UPDATE_USER_BY_USERNAME, user.getPassword(), user.getRole(), user.getUsername());
   }
 
+  public void updateUserPaidStatus(String username, boolean isPaid) throws Exception {
+    jdbcTemplate.update(Queries.UPDATE_USER_PAID_STATUS, isPaid, username);
+  }
+
 }

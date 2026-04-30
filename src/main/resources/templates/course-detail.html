@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title>课程详情 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+    <style>
+        .video-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 10px;
+        }
+        .video-placeholder .glyphicon {
+            font-size: 80px;
+        }
+    </style>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <div class="container-fluid">
+        <ul class="navbar-header pull-right">
+            <a name="header" href="/" class="navbar-brand"><span class="glyphicon glyphicon-home"></span> 首页</a>
+            <a name="header" href="profile" class="navbar-brand"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+            <a name="header" href="chat-history" class="navbar-brand"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+            <a name="header" href="my-courses" class="navbar-brand"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+            <a name="header" href="logout" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+        </ul>
+    </div>
+</nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <ol class="breadcrumb" style="background: white; border-radius: 10px; padding: 15px;">
+                <li><a href="/my-courses"><span class="glyphicon glyphicon-education"></span> 我的课程</a></li>
+                <li th:if="${course != null}">
+                    <a href="#" th:text="${course.name}">课程名称</a>
+                </li>
+                <li class="active" th:if="${chapter != null}" th:text="${chapter.name}">章节名称</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title" th:text="${chapter != null ? chapter.name : '课程详情'}">章节名称</h3>
+                </div>
+                <div class="panel-body" style="padding: 30px;">
+                    <div class="video-placeholder">
+                        <div class="text-center">
+                            <span class="glyphicon glyphicon-play-circle"></span>
+                            <h2 style="margin-top: 20px;">视频播放区域</h2>
+                            <p style="font-size: 16px; margin-top: 15px;">
+                                此页面暂时不做内容，您可以返回 <a href="/my-courses" style="color: #fff; text-decoration: underline;">我的课程</a> 继续学习
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="col-md-12">
+                            <div class="panel panel-info">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title"><span class="glyphicon glyphicon-info-sign"></span> 章节信息</h3>
+                                </div>
+                                <div class="panel-body">
+                                    <table class="table table-striped">
+                                        <tbody>
+                                            <tr th:if="${course != null}">
+                                                <td style="width: 120px;"><strong>所属课程</strong></td>
+                                                <td th:text="${course.name}">课程名称</td>
+                                            </tr>
+                                            <tr th:if="${chapter != null}">
+                                                <td><strong>章节名称</strong></td>
+                                                <td th:text="${chapter.name}">章节名称</td>
+                                            </tr>
+                                            <tr th:if="${chapter != null and chapter.description != null and !chapter.description.isEmpty()}">
+                                                <td><strong>章节描述</strong></td>
+                                                <td th:text="${chapter.description}">章节描述</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col-md-12 text-center">
+                            <a href="/my-courses" class="btn btn-primary btn-lg">
+                                <span class="glyphicon glyphicon-arrow-left"></span> 返回课程列表
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+</html>

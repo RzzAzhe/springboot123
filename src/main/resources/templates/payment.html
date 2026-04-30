@@ -20,7 +20,8 @@
             <a name="header" href="/" class="navbar-brand"><span class="glyphicon glyphicon-home"></span> 首页</a>
             <a name="header" href="profile" class="navbar-brand"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
             <a name="header" href="chat-history" class="navbar-brand"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
-            <a name="header" href="buy-course" class="navbar-brand"><span class="glyphicon glyphicon-shopping-cart"></span> 购买课程</a>
+            <a th:if="${isPaid}" name="header" href="my-courses" class="navbar-brand"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+            <a th:unless="${isPaid}" name="header" href="buy-course" class="navbar-brand"><span class="glyphicon glyphicon-shopping-cart"></span> 购买课程</a>
             <a name="header" href="logout" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
         </ul>
     </div>
@@ -104,53 +105,55 @@
         </div>
         
         <div class="col-md-4">
-            <div class="panel panel-default" style="border: 2px solid #667eea;">
-                <div class="panel-heading" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <h3 class="panel-title"><span class="glyphicon glyphicon-credit-card"></span> 支付信息</h3>
+            <form id="paymentForm" th:action="@{/payment-success}" method="post">
+                <div class="panel panel-default" style="border: 2px solid #667eea;">
+                    <div class="panel-heading" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h3 class="panel-title"><span class="glyphicon glyphicon-credit-card"></span> 支付信息</h3>
+                    </div>
+                    <div class="panel-body" style="padding: 25px;">
+                        <div style="text-align: center; margin-bottom: 25px;">
+                            <h4 style="color: #777; margin-bottom: 10px;">应付金额</h4>
+                            <span style="font-size: 48px; font-weight: bold; color: #667eea;">¥299</span>
+                        </div>
+                        
+                        <h4 style="margin-bottom: 20px; font-weight: bold;">选择支付方式</h4>
+                        
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="alipay" checked style="margin-right: 10px;">
+                                <span class="glyphicon glyphicon-credit-card" style="font-size: 24px; color: #108ee9; vertical-align: middle; margin-right: 10px;"></span>
+                                <span style="font-size: 16px; font-weight: bold;">支付宝</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="wechat" style="margin-right: 10px;">
+                                <span class="glyphicon glyphicon-comment" style="font-size: 24px; color: #09bb07; vertical-align: middle; margin-right: 10px;"></span>
+                                <span style="font-size: 16px; font-weight: bold;">微信支付</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
+                                <input type="radio" name="paymentMethod" value="unionpay" style="margin-right: 10px;">
+                                <span class="glyphicon glyphicon-credit-card" style="font-size: 24px; color: #d43f3a; vertical-align: middle; margin-right: 10px;"></span>
+                                <span style="font-size: 16px; font-weight: bold;">银联支付</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg btn-block" style="padding: 15px; font-size: 18px;">
+                            <span class="glyphicon glyphicon-lock"></span> 立即支付
+                        </button>
+                        
+                        <div style="text-align: center; margin-top: 15px;">
+                            <p style="color: #999; font-size: 12px;">
+                                <span class="glyphicon glyphicon-lock"></span> 支付安全由银联保障
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <div class="panel-body" style="padding: 25px;">
-                    <div style="text-align: center; margin-bottom: 25px;">
-                        <h4 style="color: #777; margin-bottom: 10px;">应付金额</h4>
-                        <span style="font-size: 48px; font-weight: bold; color: #667eea;">¥299</span>
-                    </div>
-                    
-                    <h4 style="margin-bottom: 20px; font-weight: bold;">选择支付方式</h4>
-                    
-                    <div class="form-group" style="margin-bottom: 15px;">
-                        <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
-                            <input type="radio" name="paymentMethod" value="alipay" checked style="margin-right: 10px;">
-                            <span class="glyphicon glyphicon-credit-card" style="font-size: 24px; color: #108ee9; vertical-align: middle; margin-right: 10px;"></span>
-                            <span style="font-size: 16px; font-weight: bold;">支付宝</span>
-                        </label>
-                    </div>
-                    
-                    <div class="form-group" style="margin-bottom: 15px;">
-                        <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
-                            <input type="radio" name="paymentMethod" value="wechat" style="margin-right: 10px;">
-                            <span class="glyphicon glyphicon-comment" style="font-size: 24px; color: #09bb07; vertical-align: middle; margin-right: 10px;"></span>
-                            <span style="font-size: 16px; font-weight: bold;">微信支付</span>
-                        </label>
-                    </div>
-                    
-                    <div class="form-group" style="margin-bottom: 25px;">
-                        <label class="radio" style="padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer;">
-                            <input type="radio" name="paymentMethod" value="unionpay" style="margin-right: 10px;">
-                            <span class="glyphicon glyphicon-credit-card" style="font-size: 24px; color: #d43f3a; vertical-align: middle; margin-right: 10px;"></span>
-                            <span style="font-size: 16px; font-weight: bold;">银联支付</span>
-                        </label>
-                    </div>
-                    
-                    <button type="button" class="btn btn-primary btn-lg btn-block" style="padding: 15px; font-size: 18px;" onclick="alert('支付功能演示：订单已提交，支付金额 ¥299');">
-                        <span class="glyphicon glyphicon-lock"></span> 立即支付
-                    </button>
-                    
-                    <div style="text-align: center; margin-top: 15px;">
-                        <p style="color: #999; font-size: 12px;">
-                            <span class="glyphicon glyphicon-lock"></span> 支付安全由银联保障
-                        </p>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
     </div>
 </div>
