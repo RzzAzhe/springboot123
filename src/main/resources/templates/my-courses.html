@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title>我的课程 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+    <style>
+        .carousel-inner > .item > img,
+        .carousel-inner > .item > a > img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .carousel-control.left, .carousel-control.right {
+            background-image: none;
+        }
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .course-button {
+            margin-bottom: 10px;
+        }
+        .chapter-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .video-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 10px;
+        }
+        .video-placeholder .glyphicon {
+            font-size: 60px;
+        }
+    </style>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <div class="container-fluid">
+        <ul class="navbar-header pull-right">
+            <a name="header" href="/" class="navbar-brand"><span class="glyphicon glyphicon-home"></span> 首页</a>
+            <a name="header" href="profile" class="navbar-brand"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+            <a name="header" href="chat-history" class="navbar-brand"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+            <a name="header" href="my-courses" class="navbar-brand"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+            <a name="header" href="logout" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+        </ul>
+    </div>
+</nav>
+<div class="container">
+    <h2 class="centered">我的课程</h2>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div id="courseCarousel" class="carousel slide" data-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-target="#courseCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#courseCarousel" data-slide-to="1"></li>
+                    <li data-target="#courseCarousel" data-slide-to="2"></li>
+                </ol>
+                
+                <div class="carousel-inner" role="listbox">
+                    <div class="item active">
+                        <div class="video-placeholder">
+                            <div class="text-center">
+                                <span class="glyphicon glyphicon-play-circle"></span>
+                                <h3 style="margin-top: 20px;">Spring Boot 入门教程</h3>
+                                <p>从零开始学习 Spring Boot</p>
+                            </div>
+                        </div>
+                        <div class="carousel-caption">
+                            <h3>Spring Boot 入门教程</h3>
+                            <p>从零开始学习 Spring Boot，掌握核心概念和基本用法</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="video-placeholder" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                            <div class="text-center">
+                                <span class="glyphicon glyphicon-play-circle"></span>
+                                <h3 style="margin-top: 20px;">Spring Boot Web开发</h3>
+                                <p>深入学习 Web 开发技术</p>
+                            </div>
+                        </div>
+                        <div class="carousel-caption">
+                            <h3>Spring Boot Web开发</h3>
+                            <p>深入学习 Spring Boot Web 开发，包括 RESTful API、视图模板等</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="video-placeholder" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <div class="text-center">
+                                <span class="glyphicon glyphicon-play-circle"></span>
+                                <h3 style="margin-top: 20px;">Spring Boot 数据访问</h3>
+                                <p>学习数据库操作技术</p>
+                            </div>
+                        </div>
+                        <div class="carousel-caption">
+                            <h3>Spring Boot 数据访问</h3>
+                            <p>学习 Spring Boot 数据库操作，包括 JPA、MyBatis、事务管理等</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a class="left carousel-control" href="#courseCarousel" role="button" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                    <span class="sr-only">上一个</span>
+                </a>
+                <a class="right carousel-control" href="#courseCarousel" role="button" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                    <span class="sr-only">下一个</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-facetime-video"></span> 课程展示</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="video-placeholder" style="height: 200px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="text-center">
+                            <span class="glyphicon glyphicon-play-circle"></span>
+                            <h4 style="margin-top: 15px;">视频播放区</h4>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px; color: #777; text-align: center;">
+                        请在下方选择课程章节开始学习
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-list"></span> 课程选择列表</h3>
+                </div>
+                <div class="panel-body" style="padding: 20px;">
+                    <div th:each="course, status : ${courses}" class="course-button">
+                        <button type="button" class="btn btn-primary btn-lg btn-block" 
+                                data-toggle="collapse" 
+                                th:attr="data-target='#collapse' + ${course.id}">
+                            <span class="glyphicon glyphicon-book"></span>
+                            <span th:text="${course.name}">课程名称</span>
+                            <span class="caret" style="float: right; margin-top: 8px;"></span>
+                        </button>
+                        <div th:id="'collapse' + ${course.id}" class="collapse">
+                            <div class="panel panel-default" style="margin-top: 5px; margin-bottom: 0;">
+                                <div class="panel-body chapter-list" style="padding: 0;">
+                                    <div class="list-group" style="margin-bottom: 0;">
+                                        <a th:each="chapter : ${course.chapters}" 
+                                           th:href="@{/course-detail/{id}(id=${chapter.id})}"
+                                           class="list-group-item"
+                                           style="border-left: none; border-right: none; border-radius: 0;">
+                                            <span class="badge" style="background-color: #667eea;">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                            </span>
+                                            <strong>
+                                                <span th:text="'第' + ${chapter.sortOrder} + '章'">第1章</span>
+                                            </strong>
+                                            <span th:text="${chapter.name}" style="margin-left: 10px;">章节名称</span>
+                                            <p th:if="${chapter.description != null and !chapter.description.isEmpty()}" 
+                                               style="color: #777; margin: 5px 0 0 0; font-size: 12px;"
+                                               th:text="${chapter.description}">章节描述</p>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('.carousel').carousel({
+            interval: 5000
+        });
+        
+        $('.collapse').on('show.bs.collapse', function() {
+            var $this = $(this);
+            $('.collapse').not($this).collapse('hide');
+        });
+    });
+</script>
+</html>

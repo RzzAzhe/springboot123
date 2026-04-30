@@ -8,11 +8,20 @@ public interface Queries {
   String DELETE_USER_BY_USERNAME = "DELETE FROM users WHERE username=?;";
   String LOAD_ALL_USERS = "SELECT*FROM users;";
   String LOAD_USER_BY_USERNAME = "SELECT*FROM users WHERE username=?;";
+  String UPDATE_USER_PAID_STATUS = "UPDATE users SET is_paid=? WHERE username=?;";
 
   //chat history table
   String INSERT_CHAT_HISTORY = "INSERT INTO chat_history (username, role, content) VALUES (?,?,?);";
   String LOAD_CHAT_HISTORY_BY_USERNAME = "SELECT * FROM chat_history WHERE username=? ORDER BY created_at ASC;";
   String DELETE_CHAT_HISTORY_BY_USERNAME = "DELETE FROM chat_history WHERE username=?;";
   String COUNT_CHAT_HISTORY_BY_USERNAME = "SELECT COUNT(*) FROM chat_history WHERE username=? AND role='user';";
+
+  //courses table
+  String LOAD_ALL_COURSES = "SELECT * FROM courses ORDER BY id ASC;";
+  String LOAD_COURSE_BY_ID = "SELECT * FROM courses WHERE id=?;";
+
+  //chapters table
+  String LOAD_CHAPTERS_BY_COURSE_ID = "SELECT * FROM chapters WHERE course_id=? ORDER BY sort_order ASC;";
+  String LOAD_CHAPTER_BY_ID = "SELECT * FROM chapters WHERE id=?;";
 
 }
