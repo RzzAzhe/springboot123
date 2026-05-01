@@ -150,5 +150,31 @@ function fillExample(text) {
 }
 
 $(document).ready(function() {
+    loadCurrentSession();
     document.getElementById('chatInput').focus();
 });
+
+function loadCurrentSession() {
+    $.ajax({
+        url: '/api/chat/current-session',
+        type: 'GET',
+        success: function(response) {
+            if (response.success && response.hasActiveSession && response.messages && response.messages.length > 0) {
+                var chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = '';
+                
+                for (var i = 0; i < response.messages.length; i++) {
+                    var msg = response.messages[i];
+                    if (msg.role === 'user') {
+                        addUserMessage(msg.content);
+                    } else if (msg.role === 'assistant') {
+                        addAssistantMessage(msg.content);
+                    }
+                }
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Failed to load current session:', error);
+        }
+    });
+}

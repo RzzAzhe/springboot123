@@ -31,10 +31,33 @@ public class ChatHistoryDAO {
     }
     
     try {
-      jdbcTemplate.queryForObject("SELECT session_id FROM chat_history LIMIT 1", String.class);
-      hasSessionIdColumn = true;
+      String checkSql = "SELECT COUNT(*) FROM information_schema.columns " +
+                         "WHERE table_name = 'chat_history' " +
+                         "AND column_name = 'session_id'";
+      Integer count = jdbcTemplate.queryForObject(checkSql, Integer.class);
+      hasSessionIdColumn = count != null && count > 0;
+      
+      if (!hasSessionIdColumn) {
+        try {
+          String addColumnSql = "ALTER TABLE chat_history ADD COLUMN session_id VARCHAR(255)";
+          jdbcTemplate.execute(addColumnSql);
+          logger.info("Added session_id column to chat_history table");
+          
+          try {
+            String indexSql = "CREATE INDEX idx_session_id ON chat_history(session_id)";
+            jdbcTemplate.execute(indexSql);
+            logger.info("Created index on session_id column");
+          } catch (Exception e2) {
+            logger.warn("Failed to create index on session_id: {}", e2.getMessage());
+          }
+          
+          hasSessionIdColumn = true;
+        } catch (Exception e1) {
+          logger.warn("Failed to add session_id column: {}", e1.getMessage());
+        }
+      }
     } catch (Exception e) {
-      logger.warn("Database does not have session_id column, using compatibility mode: {}", e.getMessage());
+      logger.warn("Failed to check for session_id column: {}", e.getMessage());
       hasSessionIdColumn = false;
     }
     

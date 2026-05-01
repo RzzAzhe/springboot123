@@ -19,7 +19,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class LlmService {
@@ -42,13 +44,28 @@ public class LlmService {
     @Autowired
     private ChatHistoryDAO chatHistoryDAO;
 
-    private List<ChatMessage> conversationHistory = new ArrayList<>();
-
-    private String currentSessionId = null;
+    private Map<String, List<ChatMessage>> userConversationHistory = new ConcurrentHashMap<>();
+    private Map<String, String> userCurrentSessionId = new ConcurrentHashMap<>();
 
     private String generateSessionId() {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss");
         return "session_" + sdf.format(new Date()) + "_" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    private List<ChatMessage> getConversationHistory(String username) {
+        return userConversationHistory.computeIfAbsent(username, k -> new ArrayList<>());
+    }
+
+    private String getCurrentSessionId(String username) {
+        return userCurrentSessionId.get(username);
+    }
+
+    private void setCurrentSessionId(String username, String sessionId) {
+        if (sessionId == null) {
+            userCurrentSessionId.remove(username);
+        } else {
+            userCurrentSessionId.put(username, sessionId);
+        }
     }
 
     public String chat(String userMessage, String username) {
@@ -56,8 +73,12 @@ public class LlmService {
             return "抱歉，大模型服务尚未配置。请在 application.properties 文件中填入您的 Kimi API Key。";
         }
 
+        List<ChatMessage> conversationHistory = getConversationHistory(username);
+        String currentSessionId = getCurrentSessionId(username);
+
         if (currentSessionId == null) {
             currentSessionId = generateSessionId();
+            setCurrentSessionId(username, currentSessionId);
         }
 
         if (conversationHistory.isEmpty()) {
@@ -110,14 +131,14 @@ public class LlmService {
         }
     }
 
-    public void clearCurrentSession() {
-        conversationHistory.clear();
-        currentSessionId = null;
+    public void clearCurrentSession(String username) {
+        userConversationHistory.remove(username);
+        setCurrentSessionId(username, null);
     }
 
     public void clearAllHistory(String username) {
-        conversationHistory.clear();
-        currentSessionId = null;
+        userConversationHistory.remove(username);
+        setCurrentSessionId(username, null);
         if (username != null && !username.isEmpty()) {
             chatHistoryDAO.deleteChatHistoryByUsername(username);
         }
@@ -144,7 +165,35 @@ public class LlmService {
         return chatHistoryDAO.loadChatHistoryBySession(username, sessionId);
     }
 
-    public String getCurrentSessionId() {
-        return currentSessionId;
+    public String getCurrentSessionIdForUser(String username) {
+        return getCurrentSessionId(username);
+    }
+
+    public boolean hasActiveSession(String username) {
+        String sessionId = getCurrentSessionId(username);
+        if (sessionId == null) {
+            return false;
+        }
+        List<ChatMessage> history = getConversationHistory(username);
+        return history != null && history.size() > 1;
+    }
+
+    public List<ChatMessage> getActiveSessionMessages(String username) {
+        List<ChatMessage> history = getConversationHistory(username);
+        if (history == null || history.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return history.stream()
+                .filter(msg -> !"system".equals(msg.getRole()))
+                .collect(java.util.stream.Collectors.toList());
+    }
+
+    public List<com.artbrain.entity.ChatHistory> getLastSessionHistory(String username) {
+        List<String> sessions = chatHistoryDAO.loadSessionsByUsername(username);
+        if (sessions == null || sessions.isEmpty()) {
+            return new ArrayList<>();
+        }
+        String lastSessionId = sessions.get(sessions.size() - 1);
+        return chatHistoryDAO.loadChatHistoryBySession(username, lastSessionId);
     }
 }
