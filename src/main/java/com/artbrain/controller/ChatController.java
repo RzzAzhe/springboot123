@@ -9,6 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -96,6 +97,87 @@ public class ChatController {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("success", false);
             errorResponse.put("message", "获取历史对话时发生错误: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
+    }
+
+    @GetMapping("/sessions")
+    public ResponseEntity<Map<String, Object>> getSessions() {
+        String username = getCurrentUsername();
+        try {
+            List<String> sessions = llmService.getAllSessions(username);
+            List<Map<String, Object>> sessionList = new ArrayList<>();
+            
+            for (int i = 0; i < sessions.size(); i++) {
+                String sessionId = sessions.get(i);
+                List<ChatHistory> sessionHistory = llmService.getSessionHistory(username, sessionId);
+                
+                if (sessionHistory.isEmpty()) {
+                    continue;
+                }
+                
+                Map<String, Object> sessionInfo = new HashMap<>();
+                sessionInfo.put("sessionId", sessionId);
+                sessionInfo.put("index", i + 1);
+                
+                ChatHistory firstMessage = sessionHistory.stream()
+                    .filter(msg -> "user".equals(msg.getRole()))
+                    .findFirst()
+                    .orElse(null);
+                
+                if (firstMessage != null) {
+                    String title = firstMessage.getContent();
+                    if (title.length() > 30) {
+                        title = title.substring(0, 30) + "...";
+                    }
+                    sessionInfo.put("title", title);
+                    sessionInfo.put("createdAt", firstMessage.getCreatedAt());
+                } else {
+                    sessionInfo.put("title", "会话 " + (i + 1));
+                    sessionInfo.put("createdAt", sessionHistory.get(0).getCreatedAt());
+                }
+                
+                sessionInfo.put("messageCount", sessionHistory.size());
+                sessionList.add(sessionInfo);
+            }
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("sessions", sessionList);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("success", false);
+            errorResponse.put("message", "获取会话列表时发生错误: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
+    }
+
+    @GetMapping("/session/{sessionId}")
+    public ResponseEntity<Map<String, Object>> getSessionHistory(@PathVariable String sessionId) {
+        String username = getCurrentUsername();
+        try {
+            List<ChatHistory> history = llmService.getSessionHistory(username, sessionId);
+            
+            List<Map<String, Object>> historyList = history.stream()
+                .filter(msg -> !"system".equals(msg.getRole()))
+                .map(msg -> {
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("role", msg.getRole());
+                    item.put("content", msg.getContent());
+                    item.put("createdAt", msg.getCreatedAt());
+                    return item;
+                })
+                .collect(java.util.stream.Collectors.toList());
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("history", historyList);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("success", false);
+            errorResponse.put("message", "获取会话历史时发生错误: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
         }
     }

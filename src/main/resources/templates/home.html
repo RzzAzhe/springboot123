@@ -79,27 +79,64 @@
         </div>
     </div>
 
-    <div class="chat-container">
-    <div class="chat-header">
-        <span class="chat-title">🤖 Spring Boot 智能助手</span>
-        <button class="chat-clear-btn" onclick="clearChatHistory()">清除对话</button>
+    <div class="chat-layout">
+    <div class="side-panel left-panel">
+        <div class="panel-header">
+            <span class="panel-title">📝 例子区</span>
+        </div>
+        <div class="panel-content">
+            <p class="panel-description">点击下方按钮，快速选择示例问题：</p>
+            <button class="example-btn" onclick="fillExample('请向我介绍springboot')">请向我介绍springboot</button>
+            <button class="example-btn" onclick="fillExample('请为我介绍Thymeleaf')">请为我介绍Thymeleaf</button>
+            <button class="example-btn" onclick="fillExample('请为我介绍springframework')">请为我介绍springframework</button>
+        </div>
     </div>
-    <div class="chat-messages" id="chatMessages">
-        <div class="chat-message assistant-message">
-            <div class="message-avatar">🤖</div>
-            <div class="message-content">
-                您好！我是 Spring Boot 智能助手。我可以帮助您解答关于 Spring Boot 的各种问题，包括配置、开发、部署等方面。请问有什么可以帮助您的吗？
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <span class="chat-title">🤖 Spring Boot 智能助手</span>
+            <button class="chat-clear-btn" onclick="clearChatHistory()">清除对话</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message assistant-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    您好！我是 Spring Boot 智能助手。我可以帮助您解答关于 Spring Boot 的各种问题，包括配置、开发、部署等方面。请问有什么可以帮助您的吗？
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <div class="input-group">
+                <input type="text" class="form-control chat-input" id="chatInput" placeholder="请输入您的问题..." onkeypress="handleKeyPress(event)">
+                <span class="input-group-btn">
+                    <button class="btn btn-primary chat-send-btn" type="button" onclick="sendMessage()">
+                        <span class="glyphicon glyphicon-send"></span> 发送
+                    </button>
+                </span>
             </div>
         </div>
     </div>
-    <div class="chat-input-area">
-        <div class="input-group">
-            <input type="text" class="form-control chat-input" id="chatInput" placeholder="请输入您的问题..." onkeypress="handleKeyPress(event)">
-            <span class="input-group-btn">
-                <button class="btn btn-primary chat-send-btn" type="button" onclick="sendMessage()">
-                    <span class="glyphicon glyphicon-send"></span> 发送
-                </button>
-            </span>
+
+    <div class="side-panel right-panel">
+        <div class="panel-header">
+            <span class="panel-title">📚 示例</span>
+        </div>
+        <div class="panel-content">
+            <p class="panel-description">欢迎来到 Spring Boot 功能演示网站！</p>
+            <div class="course-intro">
+                <h4>本网站课程介绍</h4>
+                <ul>
+                    <li><strong>Spring Boot 入门教程</strong>：从零开始学习 Spring Boot，掌握核心概念和基本用法</li>
+                    <li><strong>Spring Boot Web开发</strong>：深入学习 Spring Boot Web 开发，包括 RESTful API、视图模板等</li>
+                    <li><strong>Spring Boot 数据访问</strong>：学习 Spring Boot 数据库操作，包括 JPA、MyBatis、事务管理等</li>
+                </ul>
+                <h4>功能特性</h4>
+                <ul>
+                    <li>🤖 智能助手：与 AI 对话，解答 Spring Boot 相关问题</li>
+                    <li>📜 历史对话：查看和管理您的聊天历史记录</li>
+                    <li>🎓 课程学习：购买并学习完整的 Spring Boot 课程</li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>

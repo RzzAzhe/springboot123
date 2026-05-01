@@ -143,6 +143,12 @@ function clearChatHistory() {
     }
 }
 
+function fillExample(text) {
+    var input = document.getElementById('chatInput');
+    input.value = text;
+    input.focus();
+}
+
 $(document).ready(function() {
     document.getElementById('chatInput').focus();
 });

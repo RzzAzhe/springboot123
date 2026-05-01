@@ -378,3 +378,316 @@ body {
     text-shadow: 0 2px 10px rgba(102, 126, 234, 0.3) !important;
 }
 
+.chat-layout {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    min-height: 500px;
+}
+
+.side-panel {
+    width: 280px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.panel-content {
+    background-color: white;
+    border-radius: 0 0 10px 10px;
+    padding: 20px;
+    flex: 1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.panel-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.example-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.example-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    opacity: 0.9;
+}
+
+.example-btn:active {
+    transform: translateY(0);
+}
+
+.course-intro h4 {
+    color: #667eea;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.course-intro h4:first-child {
+    margin-top: 0;
+}
+
+.course-intro ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.course-intro li {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.course-intro li strong {
+    color: #667eea;
+}
+
+.left-panel .panel-content {
+    padding-bottom: 15px;
+}
+
+.right-panel .panel-content {
+    overflow-y: auto;
+}
+
+@media (max-width: 1200px) {
+    .chat-layout {
+        flex-direction: column;
+    }
+    
+    .side-panel {
+        width: 100%;
+        flex-direction: row;
+    }
+    
+    .panel-header {
+        border-radius: 10px 0 0 10px;
+        width: 150px;
+        flex-shrink: 0;
+    }
+    
+    .panel-content {
+        border-radius: 0 10px 10px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .example-btn {
+        width: auto;
+        margin-bottom: 0;
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .course-intro {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .course-intro h4 {
+        width: 100%;
+    }
+}
+
+.history-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.history-subtitle {
+    color: #666;
+    font-size: 15px;
+}
+
+.sessions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.loading-indicator {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 16px;
+}
+
+.session-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.session-card:hover {
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.session-card.current-session {
+    border-left: 4px solid #667eea;
+}
+
+.session-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.session-card-header:hover {
+    background-color: #f8f9fa;
+}
+
+.session-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.session-icon {
+    font-size: 20px;
+}
+
+.session-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+.session-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.toggle-icon {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.session-card-content {
+    border-top: 1px solid #eee;
+}
+
+.session-loading {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.session-messages {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: #f8f9fa;
+}
+
+.session-messages .chat-message {
+    margin-bottom: 12px;
+}
+
+.session-messages .chat-message:last-child {
+    margin-bottom: 0;
+}
+
+.session-messages .message-content {
+    max-width: 80%;
+}
+
+.empty-history, .error-history {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon, .error-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.empty-text, .error-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.empty-hint {
+    font-size: 14px;
+    color: #999;
+}
+
+.empty-session-messages, .error-session-messages {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .session-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .session-meta {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .session-title {
+        font-size: 14px;
+    }
+}
+

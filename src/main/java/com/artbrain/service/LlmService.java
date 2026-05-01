@@ -15,8 +15,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class LlmService {
@@ -41,9 +44,20 @@ public class LlmService {
 
     private List<ChatMessage> conversationHistory = new ArrayList<>();
 
+    private String currentSessionId = null;
+
+    private String generateSessionId() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss");
+        return "session_" + sdf.format(new Date()) + "_" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
     public String chat(String userMessage, String username) {
         if (!llmProperties.isConfigured()) {
             return "抱歉，大模型服务尚未配置。请在 application.properties 文件中填入您的 Kimi API Key。";
+        }
+
+        if (currentSessionId == null) {
+            currentSessionId = generateSessionId();
         }
 
         if (conversationHistory.isEmpty()) {
@@ -53,7 +67,7 @@ public class LlmService {
         conversationHistory.add(new ChatMessage("user", userMessage));
         
         if (username != null && !username.isEmpty()) {
-            chatHistoryDAO.saveChatHistory(username, "user", userMessage);
+            chatHistoryDAO.saveChatHistory(username, currentSessionId, "user", userMessage);
         }
 
         try {
@@ -81,7 +95,7 @@ public class LlmService {
                 conversationHistory.add(assistantMessage);
                 
                 if (username != null && !username.isEmpty()) {
-                    chatHistoryDAO.saveChatHistory(username, "assistant", assistantMessage.getContent());
+                    chatHistoryDAO.saveChatHistory(username, currentSessionId, "assistant", assistantMessage.getContent());
                 }
                 
                 return assistantMessage.getContent();
@@ -98,10 +112,12 @@ public class LlmService {
 
     public void clearCurrentSession() {
         conversationHistory.clear();
+        currentSessionId = null;
     }
 
     public void clearAllHistory(String username) {
         conversationHistory.clear();
+        currentSessionId = null;
         if (username != null && !username.isEmpty()) {
             chatHistoryDAO.deleteChatHistoryByUsername(username);
         }
@@ -118,5 +134,17 @@ public class LlmService {
         }
         
         return messages;
+    }
+
+    public List<String> getAllSessions(String username) {
+        return chatHistoryDAO.loadSessionsByUsername(username);
+    }
+
+    public List<com.artbrain.entity.ChatHistory> getSessionHistory(String username, String sessionId) {
+        return chatHistoryDAO.loadChatHistoryBySession(username, sessionId);
+    }
+
+    public String getCurrentSessionId() {
+        return currentSessionId;
     }
 }
