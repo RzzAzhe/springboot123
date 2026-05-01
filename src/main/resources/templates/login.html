@@ -10,75 +10,71 @@
           rel="stylesheet"
           media="screen"/>
 </head>
-<body class="background"
+<body class="background login-page"
       style="background: url('../static/img/background.png') no-repeat center center fixed;"
       th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
-<div class="container" th:if="${param.registration}">
-    <div class="row vertical-offset-100">
-        <div class="col-md-4 col-md-offset-4">
-            <div class="panel panel-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title">注册表单</h3>
-                </div>
-                <div class="panel-body">
-                    <form th:action="@{/registration}" method="post">
-                        <fieldset>
-                            <div class="form-group">
-                                <input class="form-control" placeholder="用户名" name="username" type="text"/>
+<div class="login-container" th:if="${param.registration}">
+    <div class="login-panel">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title" style="font-size: 20px; text-align: center; padding: 10px 0;">注册表单</h3>
+            </div>
+            <div class="panel-body">
+                <form th:action="@{/registration}" method="post">
+                    <fieldset>
+                        <div class="form-group">
+                            <input class="form-control" placeholder="用户名" name="username" type="text"/>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" placeholder="密码" name="password" type="password" value=""/>
+                        </div>
+                        <div class="form-group" th:if="${param.error}">
+                            <div class="alert alert-danger" role="alert">
+                                用户已存在
                             </div>
-                            <div class="form-group">
-                                <input class="form-control" placeholder="密码" name="password" type="password" value=""/>
+                        </div>
+                        <div class="form-group" th:if="${param.success}">
+                            <div class="alert alert-success" role="alert">
+                                注册成功
                             </div>
-                            <div class="form-group" th:if="${param.error}">
-                                <div class="alert alert-danger" role="alert">
-                                    用户已存在
-                                </div>
+                        </div>
+                        <div class="form-group" th:if="${param.errorServer}">
+                            <div class="alert alert-danger" role="alert">
+                                服务器错误
                             </div>
-                            <div class="form-group" th:if="${param.success}">
-                                <div class="alert alert-success" role="alert">
-                                    注册成功
-                                </div>
-                            </div>
-                            <div class="form-group" th:if="${param.errorServer}">
-                                <div class="alert alert-danger" role="alert">
-                                    服务器错误
-                                </div>
-                            </div>
-                            <input class="btn btn-lg btn-success btn-block" type="submit" value="注册"/>
-                            <input onclick="location.href='/login';" class="btn btn-lg btn-success btn-block" type="button" value="登录"/>
-                        </fieldset>
-                    </form>
-                </div>
+                        </div>
+                        <input class="btn btn-lg btn-success btn-block" type="submit" value="注册"/>
+                        <input onclick="location.href='/login';" class="btn btn-lg btn-success btn-block" type="button" value="登录"/>
+                    </fieldset>
+                </form>
             </div>
         </div>
     </div>
 </div>
-<div class="container" th:unless="${param.registration}">
-    <div class="row vertical-offset-100">
-        <div class="col-md-4 col-md-offset-4">
-            <div class="panel panel-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title">请登录</h3>
-                </div>
-                <div class="panel-body">
-                    <form th:action="@{/login}" method="post">
-                        <fieldset>
-                            <div class="form-group">
-                                <input class="form-control" placeholder="用户名" name="username" type="text"/>
+<div class="login-container" th:unless="${param.registration}">
+    <div class="login-panel">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title" style="font-size: 20px; text-align: center; padding: 10px 0;">请登录</h3>
+            </div>
+            <div class="panel-body">
+                <form th:action="@{/login}" method="post">
+                    <fieldset>
+                        <div class="form-group">
+                            <input class="form-control" placeholder="用户名" name="username" type="text"/>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" placeholder="密码" name="password" type="password" value=""/>
+                        </div>
+                        <div class="form-group" th:if="${param.error}">
+                            <div class="alert alert-danger" role="alert">
+                                用户名或密码无效
                             </div>
-                            <div class="form-group">
-                                <input class="form-control" placeholder="密码" name="password" type="password" value=""/>
-                            </div>
-                            <div class="form-group" th:if="${param.error}">
-                                <div class="alert alert-danger" role="alert">
-                                    用户名或密码无效
-                                </div>
-                            </div>
-                            <input class="btn btn-lg btn-success btn-block" type="submit" value="登录"/>
-                            <input onclick="location.href='/login?registration';" class="btn btn-lg btn-success btn-block" type="button" value="注册"/>
-                        </fieldset>
-                    </form>
-                </div>
+                        </div>
+                        <input class="btn btn-lg btn-success btn-block" type="submit" value="登录"/>
+                        <input onclick="location.href='/login?registration';" class="btn btn-lg btn-success btn-block" type="button" value="注册"/>
+                    </fieldset>
+                </form>
             </div>
         </div>
     </div>

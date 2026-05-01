@@ -15,19 +15,21 @@
       style="background: url('../static/img/background.png') no-repeat center center fixed;"
       th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
 <nav class="navbar">
-    <div class="container-fluid">
-        <div class="navbar-links">
-            <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
-            <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
-            <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
-            <th:block th:if="${isPaid}">
-                <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
-            </th:block>
-            <th:block th:unless="${isPaid}">
-                <a href="buy-course" class="navbar-link"><span class="glyphicon glyphicon-shopping-cart"></span> 购买课程</a>
-            </th:block>
-            <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
-        </div>
+    <a href="/" class="navbar-brand-left">
+        <span class="glyphicon glyphicon-leaf"></span>
+        Spring Boot
+    </a>
+    <div class="navbar-links">
+        <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
+        <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+        <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+        <th:block th:if="${isPaid}">
+            <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+        </th:block>
+        <th:block th:unless="${isPaid}">
+            <a href="buy-course" class="navbar-link"><span class="glyphicon glyphicon-shopping-cart"></span> 购买课程</a>
+        </th:block>
+        <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
     </div>
 </nav>
 <div class="container">

@@ -50,14 +50,16 @@
       style="background: url('../static/img/background.png') no-repeat center center fixed;"
       th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
 <nav class="navbar">
-    <div class="container-fluid">
-        <div class="navbar-links">
-            <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
-            <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
-            <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
-            <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
-            <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
-        </div>
+    <a href="/" class="navbar-brand-left">
+        <span class="glyphicon glyphicon-leaf"></span>
+        Spring Boot
+    </a>
+    <div class="navbar-links">
+        <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
+        <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+        <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+        <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+        <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
     </div>
 </nav>
 <div class="container">
@@ -65,7 +67,7 @@
     
     <div class="row">
         <div class="col-md-8">
-            <div id="courseCarousel" class="carousel slide" data-ride="carousel">
+            <div id="courseCarousel" class="carousel slide carousel-text-fix" data-ride="carousel">
                 <ol class="carousel-indicators">
                     <li data-target="#courseCarousel" data-slide-to="0" class="active"></li>
                     <li data-target="#courseCarousel" data-slide-to="1"></li>
@@ -77,8 +79,6 @@
                         <div class="video-placeholder">
                             <div class="text-center">
                                 <span class="glyphicon glyphicon-play-circle"></span>
-                                <h3 style="margin-top: 20px;">Spring Boot 入门教程</h3>
-                                <p>从零开始学习 Spring Boot</p>
                             </div>
                         </div>
                         <div class="carousel-caption">
@@ -90,8 +90,6 @@
                         <div class="video-placeholder" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
                             <div class="text-center">
                                 <span class="glyphicon glyphicon-play-circle"></span>
-                                <h3 style="margin-top: 20px;">Spring Boot Web开发</h3>
-                                <p>深入学习 Web 开发技术</p>
                             </div>
                         </div>
                         <div class="carousel-caption">
@@ -103,8 +101,6 @@
                         <div class="video-placeholder" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                             <div class="text-center">
                                 <span class="glyphicon glyphicon-play-circle"></span>
-                                <h3 style="margin-top: 20px;">Spring Boot 数据访问</h3>
-                                <p>学习数据库操作技术</p>
                             </div>
                         </div>
                         <div class="carousel-caption">
