@@ -26,8 +26,18 @@ public class CommentDAO {
   @Autowired
   private Mapper mapper;
 
+  private String filterEmoji(String input) {
+    if (input == null) {
+      return null;
+    }
+    return input.replaceAll("[\\uD83C-\\uDBFF][\\uDC00-\\uDFFF]", "")
+                .replaceAll("[\\u2600-\\u26FF]|[\\u2700-\\u27BF]", "");
+  }
+
   public Long saveComment(Long postId, String username, String content) {
     try {
+      final String filteredContent = filterEmoji(content);
+      
       KeyHolder keyHolder = new GeneratedKeyHolder();
       jdbcTemplate.update(connection -> {
         PreparedStatement ps = connection.prepareStatement(
@@ -36,7 +46,7 @@ public class CommentDAO {
         );
         ps.setLong(1, postId);
         ps.setString(2, username);
-        ps.setString(3, content);
+        ps.setString(3, filteredContent);
         return ps;
       }, keyHolder);
       
