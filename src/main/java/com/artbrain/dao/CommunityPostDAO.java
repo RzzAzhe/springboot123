@@ -84,7 +84,8 @@ public class CommunityPostDAO {
 
   public List<CommunityPost> searchPosts(String keyword) {
     try {
-      return jdbcTemplate.query(Queries.SEARCH_POSTS, mapper::mapCommunityPost, keyword);
+      String searchKeyword = "%" + keyword + "%";
+      return jdbcTemplate.query(Queries.SEARCH_POSTS, mapper::mapCommunityPost, searchKeyword, searchKeyword);
     } catch (Exception e) {
       logger.error("Failed to search posts", e);
       return java.util.Collections.emptyList();

@@ -50,8 +50,8 @@ function addSessionCard(session, container) {
     sessionCard.className = cardClass;
     
     var headerHtml = `
-        <div class="session-card-header" onclick="toggleSession('${session.sessionId}')">
-            <div class="session-info">
+        <div class="session-card-header">
+            <div class="session-info" onclick="toggleSession('${session.sessionId}')">
                 <span class="session-icon">${isLatest ? '🟢' : '📜'}</span>
                 <span class="session-title">${escapeHtml(session.title)}</span>
             </div>
@@ -59,11 +59,12 @@ function addSessionCard(session, container) {
                 <span class="session-time">${formatDateTime(session.createdAt)}</span>
                 <span class="session-count">${session.messageCount} 条消息</span>
                 <button class="btn btn-xs btn-default share-to-community-btn" 
-                        onclick="event.stopPropagation(); showShareModal('${session.sessionId}', '${escapeHtml(session.title)}')"
+                        data-session-id="${session.sessionId}"
+                        data-session-title="${escapeHtml(session.title)}"
                         title="转发到社区">
                     <span class="glyphicon glyphicon-share"></span> 转发
                 </button>
-                <span class="toggle-icon" id="toggle-${session.sessionId}">▼</span>
+                <span class="toggle-icon" onclick="toggleSession('${session.sessionId}')" id="toggle-${session.sessionId}">▼</span>
             </div>
         </div>
         <div class="session-card-content" id="content-${session.sessionId}" style="display: none;">
@@ -76,6 +77,17 @@ function addSessionCard(session, container) {
     `;
     
     sessionCard.innerHTML = headerHtml;
+    
+    var shareBtn = sessionCard.querySelector('.share-to-community-btn');
+    if (shareBtn) {
+        shareBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var sessionId = this.getAttribute('data-session-id');
+            var sessionTitle = this.getAttribute('data-session-title');
+            showShareModal(sessionId, sessionTitle);
+        });
+    }
+    
     container.appendChild(sessionCard);
 }
 
