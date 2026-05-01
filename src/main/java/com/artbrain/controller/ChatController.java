@@ -1,5 +1,6 @@
 package com.artbrain.controller;
 
+import com.artbrain.dto.ChatMessage;
 import com.artbrain.entity.ChatHistory;
 import com.artbrain.service.LlmService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,11 +59,66 @@ public class ChatController {
 
     @PostMapping("/clear-session")
     public ResponseEntity<Map<String, Object>> clearCurrentSession() {
-        llmService.clearCurrentSession();
+        String username = getCurrentUsername();
+        llmService.clearCurrentSession(username);
         Map<String, Object> response = new HashMap<>();
         response.put("success", true);
         response.put("message", "当前会话已清除");
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/current-session")
+    public ResponseEntity<Map<String, Object>> getCurrentSession() {
+        String username = getCurrentUsername();
+        try {
+            List<ChatMessage> activeMessages = llmService.getActiveSessionMessages(username);
+            
+            if (activeMessages != null && !activeMessages.isEmpty()) {
+                List<Map<String, Object>> messageList = new ArrayList<>();
+                for (ChatMessage msg : activeMessages) {
+                    Map<String, Object> item = new HashMap<>();
+                    item.put("role", msg.getRole());
+                    item.put("content", msg.getContent());
+                    messageList.add(item);
+                }
+                
+                Map<String, Object> response = new HashMap<>();
+                response.put("success", true);
+                response.put("hasActiveSession", true);
+                response.put("messages", messageList);
+                return ResponseEntity.ok(response);
+            }
+            
+            List<com.artbrain.entity.ChatHistory> lastSession = llmService.getLastSessionHistory(username);
+            
+            if (lastSession != null && !lastSession.isEmpty()) {
+                List<Map<String, Object>> messageList = lastSession.stream()
+                    .filter(msg -> !"system".equals(msg.getRole()))
+                    .map(msg -> {
+                        Map<String, Object> item = new HashMap<>();
+                        item.put("role", msg.getRole());
+                        item.put("content", msg.getContent());
+                        return item;
+                    })
+                    .collect(java.util.stream.Collectors.toList());
+                
+                Map<String, Object> response = new HashMap<>();
+                response.put("success", true);
+                response.put("hasActiveSession", true);
+                response.put("messages", messageList);
+                return ResponseEntity.ok(response);
+            }
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("hasActiveSession", false);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("success", false);
+            errorResponse.put("message", "获取当前会话时发生错误: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
     }
 
     @PostMapping("/clear-all")
