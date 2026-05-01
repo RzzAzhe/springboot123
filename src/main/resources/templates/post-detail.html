@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${post.title} + ' - 社区'">帖子详情 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <a href="/" class="navbar-brand-left">
+        <span class="glyphicon glyphicon-leaf"></span>
+        Spring Boot
+    </a>
+    <div class="navbar-links">
+        <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
+        <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+        <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+        <a href="community" class="navbar-link active"><span class="glyphicon glyphicon-globe"></span> 社区</a>
+        <th:block th:if="${isPaid}">
+            <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+        </th:block>
+        <th:block th:unless="${isPaid}">
+            <a href="buy-course" class="navbar-link"><span class="glyphicon glyphicon-shopping-cart"></span> 购买课程</a>
+        </th:block>
+        <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="post-detail-layout">
+        <div class="post-main-content">
+            <div class="post-detail-card">
+                <div class="post-detail-header">
+                    <h1 class="post-detail-title" th:text="${post.title}">帖子标题</h1>
+                    <div class="post-detail-meta">
+                        <span class="post-author-info">
+                            <span class="glyphicon glyphicon-user"></span>
+                            <span th:text="${post.username}">作者</span>
+                        </span>
+                        <span class="post-time-info">
+                            <span class="glyphicon glyphicon-time"></span>
+                            <span th:text="${#dates.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">2024-01-01 12:00</span>
+                        </span>
+                        <span class="post-views-info">
+                            <span class="glyphicon glyphicon-eye-open"></span>
+                            <span th:text="${post.viewCount}">0</span> 浏览
+                        </span>
+                        <span class="post-comments-info">
+                            <span class="glyphicon glyphicon-comment"></span>
+                            <span th:text="${post.commentCount}">0</span> 评论
+                        </span>
+                    </div>
+                </div>
+                <div class="post-detail-content">
+                    <div class="post-content-text" th:text="${#strings.replace(post.content, '\n', '<br/>')}"></div>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <div class="comments-header">
+                    <span class="comments-title">💬 评论区</span>
+                    <span class="comments-count" th:text="${comments.size()}">0</span> 条评论
+                </div>
+
+                <div class="comment-input-section">
+                    <div class="comment-input-header">
+                        <span class="comment-input-label">发表评论</span>
+                    </div>
+                    <div class="comment-input-area">
+                        <textarea class="form-control comment-textarea" id="commentContent" 
+                                  placeholder="写下您的评论..." rows="3"></textarea>
+                        <div class="comment-actions">
+                            <button class="btn btn-primary comment-submit-btn" onclick="submitComment()">
+                                <span class="glyphicon glyphicon-send"></span> 发表评论
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comments-list" id="commentsList">
+                    <th:block th:if="${comments != null and !comments.isEmpty()}">
+                        <th:block th:each="comment : ${comments}">
+                            <div class="comment-item">
+                                <div class="comment-avatar">
+                                    <span class="glyphicon glyphicon-user"></span>
+                                </div>
+                                <div class="comment-content-wrapper">
+                                    <div class="comment-header">
+                                        <span class="comment-author" th:text="${comment.username}">评论者</span>
+                                        <span class="comment-time" th:text="${#dates.format(comment.createdAt, 'yyyy-MM-dd HH:mm')}">2024-01-01 12:00</span>
+                                    </div>
+                                    <div class="comment-text" th:text="${comment.content}">评论内容</div>
+                                </div>
+                            </div>
+                        </th:block>
+                    </th:block>
+                    <th:block th:if="${comments == null or comments.isEmpty()}">
+                        <div class="no-comments">
+                            <div class="no-comments-icon">💭</div>
+                            <div class="no-comments-text">暂无评论</div>
+                            <div class="no-comments-hint">快来发表第一条评论吧！</div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+
+        <div class="post-side-content">
+            <div class="author-card">
+                <div class="author-card-header">
+                    <span class="author-card-title">👤 发布者信息</span>
+                </div>
+                <div class="author-card-content">
+                    <div class="author-avatar-large">
+                        <span class="glyphicon glyphicon-user"></span>
+                    </div>
+                    <div class="author-name" th:text="${post.username}">作者名称</div>
+                    <div class="author-status">
+                        <span th:if="${author != null and author.isPaid()}" class="paid-badge">VIP会员</span>
+                        <span th:unless="${author != null and author.isPaid()}" class="free-badge">普通用户</span>
+                    </div>
+                    <div class="author-stats">
+                        <div class="author-stat-item">
+                            <span class="stat-number" th:text="${#lists.size(@communityPostDAO.findPostsByUsername(post.username))}">0</span>
+                            <span class="stat-label">帖子</span>
+                        </div>
+                    </div>
+                    <a href="profile" class="btn btn-default view-profile-btn">
+                        <span class="glyphicon glyphicon-user"></span> 查看个人主页
+                    </a>
+                </div>
+            </div>
+
+            <div class="quick-actions-card">
+                <div class="sidebar-header">
+                    <span class="sidebar-title">⚡ 快捷操作</span>
+                </div>
+                <div class="sidebar-content">
+                    <a href="community" class="quick-action-btn">
+                        <span class="glyphicon glyphicon-arrow-left"></span> 返回社区
+                    </a>
+                    <button class="quick-action-btn" onclick="showCreatePostModal()">
+                        <span class="glyphicon glyphicon-pencil"></span> 发布新帖
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="currentPostId" th:value="${post.id}">
+
+<!-- 创建帖子模态框 -->
+<div class="modal fade" id="createPostModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+                <h4 class="modal-title">📝 发布新帖</h4>
+            </div>
+            <div class="modal-body">
+                <form id="createPostForm">
+                    <div class="form-group">
+                        <label for="postTitle">帖子标题</label>
+                        <input type="text" class="form-control" id="postTitle" name="title" 
+                               placeholder="请输入帖子标题..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">帖子内容</label>
+                        <textarea class="form-control post-content-textarea" id="postContent" name="content" 
+                                  placeholder="请输入帖子内容..." rows="10" required></textarea>
+                    </div>
+                    <input type="hidden" id="sourceSessionId" name="sourceSessionId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" onclick="submitPost()">发布</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script src="../static/js/community.js" th:src="@{js/community.js}"></script>
+</html>

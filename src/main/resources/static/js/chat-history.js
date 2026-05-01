@@ -58,6 +58,11 @@ function addSessionCard(session, container) {
             <div class="session-meta">
                 <span class="session-time">${formatDateTime(session.createdAt)}</span>
                 <span class="session-count">${session.messageCount} 条消息</span>
+                <button class="btn btn-xs btn-default share-to-community-btn" 
+                        onclick="event.stopPropagation(); showShareModal('${session.sessionId}', '${escapeHtml(session.title)}')"
+                        title="转发到社区">
+                    <span class="glyphicon glyphicon-share"></span> 转发
+                </button>
                 <span class="toggle-icon" id="toggle-${session.sessionId}">▼</span>
             </div>
         </div>
@@ -192,4 +197,93 @@ function clearAllHistory() {
             }
         });
     }
+}
+
+var currentShareSessionId = null;
+var currentShareContent = null;
+
+function showShareModal(sessionId, defaultTitle) {
+    currentShareSessionId = sessionId;
+    document.getElementById('shareSessionId').value = sessionId;
+    document.getElementById('sharePostTitle').value = defaultTitle || '';
+    document.getElementById('shareContentPreview').innerHTML = '<p style="color: #777;">加载中...</p>';
+    
+    $.ajax({
+        url: '/api/chat/session/' + sessionId,
+        type: 'GET',
+        success: function(response) {
+            if (response.success && response.history && response.history.length > 0) {
+                var content = '';
+                var previewContent = '';
+                for (var i = 0; i < response.history.length; i++) {
+                    var msg = response.history[i];
+                    var roleLabel = msg.role === 'user' ? '👤 用户' : '🤖 助手';
+                    var messageContent = escapeHtml(msg.content);
+                    content += roleLabel + ':\n' + msg.content + '\n\n';
+                    previewContent += '<div class="preview-message">';
+                    previewContent += '<div class="preview-role">' + roleLabel + '</div>';
+                    previewContent += '<div class="preview-content">' + formatMessage(msg.content) + '</div>';
+                    previewContent += '</div>';
+                }
+                currentShareContent = content.trim();
+                document.getElementById('shareContent').value = currentShareContent;
+                document.getElementById('shareContentPreview').innerHTML = previewContent;
+            } else {
+                    document.getElementById('shareContentPreview').innerHTML = '<p style="color: #777;">该会话暂无消息</p>';
+                }
+        },
+        error: function() {
+            document.getElementById('shareContentPreview').innerHTML = '<p style="color: red;">加载对话内容失败</p>';
+        }
+    });
+    
+    $('#shareToCommunityModal').modal('show');
+}
+
+function submitSharePost() {
+    var title = document.getElementById('sharePostTitle').value.trim();
+    var content = document.getElementById('shareContent').value;
+    var sessionId = document.getElementById('shareSessionId').value;
+    
+    if (!title) {
+        alert('请输入帖子标题');
+        return;
+    }
+    
+    if (!content) {
+        alert('对话内容为空，无法转发');
+        return;
+    }
+    
+    $.ajax({
+        url: '/community/api/create',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            title: title,
+            content: content,
+            sourceSessionId: sessionId
+        }),
+        success: function(response) {
+            if (response.success) {
+                $('#shareToCommunityModal').modal('hide');
+                if (confirm('转发成功！是否前往社区查看？')) {
+                    window.location.href = '/community/post/' + response.postId;
+                }
+            } else {
+                alert('转发失败: ' + (response.message || '未知错误'));
+            }
+        },
+        error: function(xhr) {
+            var errorMsg = '转发失败';
+            try {
+                var response = JSON.parse(xhr.responseText);
+                if (response.message) {
+                    errorMsg = response.message;
+                }
+            } catch (e) {
+            }
+            alert(errorMsg);
+        }
+    });
 }

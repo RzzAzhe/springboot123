@@ -46,3 +46,166 @@ INSERT INTO chapters (course_id, name, description, sort_order) VALUES
 (3, 'JPA 入门', '学习 Spring Data JPA 基本用法', 1),
 (3, 'MyBatis 集成', '在 Spring Boot 中使用 MyBatis', 2),
 (3, '事务管理', '理解和使用 Spring 事务管理', 3);
+
+CREATE TABLE IF NOT EXISTS community_posts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255) NOT NULL,
+    title VARCHAR(500) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    view_count INT DEFAULT 0,
+    comment_count INT DEFAULT 0,
+    source_session_id VARCHAR(255),
+    FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
+    INDEX idx_username (username),
+    INDEX idx_created_at (created_at),
+    FULLTEXT INDEX idx_title_content (title, content)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS comments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id BIGINT NOT NULL,
+    username VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (post_id) REFERENCES community_posts(id) ON DELETE CASCADE,
+    FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
+    INDEX idx_post_id (post_id),
+    INDEX idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+INSERT INTO community_posts (username, title, content, view_count, comment_count) VALUES 
+('demo', 'Spring Boot 入门：如何快速创建第一个应用', 'Spring Boot 是一个用于简化 Spring 应用开发的框架。它采用约定优于配置的理念，让开发者能够快速搭建生产级别的 Spring 应用。
+
+## 快速开始
+
+1. 访问 [Spring Initializr](https://start.spring.io/)
+2. 选择项目配置（Maven/Gradle、Java版本）
+3. 添加依赖（Web、JPA等）
+4. 生成并下载项目
+5. 导入到IDE中开始开发
+
+## 核心特性
+
+- 自动配置：根据类路径自动配置Spring应用
+- 起步依赖：简化依赖管理
+- 内嵌服务器：无需部署WAR文件
+- 生产就绪：提供健康检查、指标监控等功能', 156, 3),
+('demo', '深入理解 Spring Boot 自动配置原理', 'Spring Boot 的自动配置是通过 @EnableAutoConfiguration 注解实现的。让我们深入了解其工作原理。
+
+## 自动配置的核心
+
+1. **@EnableAutoConfiguration**：启用自动配置
+2. **AutoConfigurationImportSelector**：选择需要自动配置的类
+3. **spring.factories**：定义自动配置类的位置
+
+## 工作流程
+
+1. Spring Boot 启动时加载 META-INF/spring.factories
+2. 读取其中的 EnableAutoConfiguration 配置
+3. 根据条件注解（@Conditional）判断是否需要配置
+4. 自动配置相关的Bean
+
+## 常用条件注解
+
+- @ConditionalOnClass：类存在时生效
+- @ConditionalOnMissingBean：Bean不存在时生效
+- @ConditionalOnProperty：配置属性存在时生效
+- @ConditionalOnWebApplication：Web应用时生效', 98, 2),
+('demo', 'Spring Boot 中 Thymeleaf 模板的最佳实践', 'Thymeleaf 是 Spring Boot 推荐的模板引擎，它具有自然模板的特性，让模板在浏览器中也能正常显示。
+
+## 基本用法
+
+```html
+<p th:text="${message}">默认文本</p>
+```
+
+## 常用表达式
+
+- 变量表达式：`${...}`
+- 选择表达式：`*{...}`
+- 消息表达式：`#{...}`
+- 链接表达式：`@{...}`
+- 片段表达式：`~{...}`
+
+## 最佳实践
+
+1. 使用布局 dialect 进行页面布局管理
+2. 合理使用 fragments 复用代码
+3. 注意 thymeleaf 的缓存策略
+4. 结合 Spring Security 进行权限控制', 75, 1),
+('demo', 'Spring Boot 数据访问：JPA vs MyBatis 对比', '在 Spring Boot 中进行数据访问，常用的两种方式是 Spring Data JPA 和 MyBatis。让我们对比一下它们的优缺点。
+
+## Spring Data JPA
+
+**优点：**
+- 开发效率高，无需编写SQL
+- 方法命名查询，符合约定
+- 自带分页、排序等功能
+- 与Spring生态完美集成
+
+**缺点：**
+- 复杂查询不够灵活
+- 性能调优相对困难
+- 学习曲线较陡
+
+## MyBatis
+
+**优点：**
+- SQL完全可控，灵活性高
+- 性能调优方便
+- 学习曲线平缓
+- 适合复杂查询场景
+
+**缺点：**
+- 需要编写大量SQL
+- 开发效率相对较低
+- 需要手动处理映射
+
+## 如何选择
+
+- 简单CRUD、快速开发：选择 JPA
+- 复杂查询、性能敏感：选择 MyBatis
+- 大型项目：可以两者结合使用', 120, 4),
+('demo', 'Spring Boot 事务管理完全指南', '事务管理是企业级应用开发中不可或缺的部分。Spring Boot 提供了强大的事务管理支持。
+
+## 声明式事务
+
+使用 @Transactional 注解是最常用的方式：
+
+```java
+@Service
+public class UserService {
+    
+    @Transactional
+    public void createUser(User user) {
+        userRepository.save(user);
+        // 如果这里发生异常，事务会回滚
+        otherOperation();
+    }
+}
+```
+
+## 事务属性
+
+1. **传播行为**（Propagation）：定义事务如何传播
+   - REQUIRED：默认，有事务则加入，没有则创建
+   - REQUIRES_NEW：总是创建新事务
+   - SUPPORTS：有事务则加入，没有则非事务执行
+
+2. **隔离级别**（Isolation）：定义事务的隔离程度
+   - DEFAULT：使用数据库默认
+   - READ_COMMITTED：读已提交
+   - REPEATABLE_READ：可重复读
+   - SERIALIZABLE：串行化
+
+3. **超时时间**（timeout）：事务超时时间
+4. **只读**（readOnly）：是否只读事务
+5. **回滚规则**（rollbackFor）：指定回滚的异常
+
+## 注意事项
+
+- @Transactional 只能应用于 public 方法
+- 同一个类中方法调用，@Transactional 不会生效
+- 检查型异常默认不回滚，需要指定 rollbackFor', 89, 2);

@@ -2,6 +2,8 @@ package com.artbrain.mapper;
 
 import com.artbrain.entity.Chapter;
 import com.artbrain.entity.ChatHistory;
+import com.artbrain.entity.Comment;
+import com.artbrain.entity.CommunityPost;
 import com.artbrain.entity.Course;
 import com.artbrain.entity.User;
 import org.springframework.stereotype.Service;
@@ -60,6 +62,34 @@ public class Mapper {
     chapter.setDescription(rs.getString("description"));
     chapter.setSortOrder(rs.getInt("sort_order"));
     return chapter;
+  }
+
+  public CommunityPost mapCommunityPost(ResultSet rs, int rowNum) throws SQLException {
+    CommunityPost post = new CommunityPost();
+    post.setId(rs.getLong("id"));
+    post.setUsername(rs.getString("username"));
+    post.setTitle(rs.getString("title"));
+    post.setContent(rs.getString("content"));
+    post.setCreatedAt(rs.getTimestamp("created_at"));
+    post.setUpdatedAt(rs.getTimestamp("updated_at"));
+    post.setViewCount(rs.getInt("view_count"));
+    post.setCommentCount(rs.getInt("comment_count"));
+    try {
+      post.setSourceSessionId(rs.getString("source_session_id"));
+    } catch (SQLException e) {
+      post.setSourceSessionId(null);
+    }
+    return post;
+  }
+
+  public Comment mapComment(ResultSet rs, int rowNum) throws SQLException {
+    Comment comment = new Comment();
+    comment.setId(rs.getLong("id"));
+    comment.setPostId(rs.getLong("post_id"));
+    comment.setUsername(rs.getString("username"));
+    comment.setContent(rs.getString("content"));
+    comment.setCreatedAt(rs.getTimestamp("created_at"));
+    return comment;
   }
 
 }
