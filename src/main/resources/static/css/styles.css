@@ -73,8 +73,8 @@ img{
 }
 
 div.thumbnail{
-    background-color: transparent !important;
-    border: transparent !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
 }
 
 .centered {
@@ -346,7 +346,7 @@ div.thumbnail{
 }
 
 .navbar {
-    background-color: rgba(255, 255, 255, 0.95) !important;
+    background-color: #ffffff !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
     border: none !important;
     margin: 0 !important;
