@@ -11,7 +11,8 @@ public interface Queries {
   String UPDATE_USER_PAID_STATUS = "UPDATE users SET is_paid=? WHERE username=?;";
 
   //chat history table
-  String INSERT_CHAT_HISTORY = "INSERT INTO chat_history (username, session_id, role, content) VALUES (?,?,?,?);";
+  String INSERT_CHAT_HISTORY_OLD = "INSERT INTO chat_history (username, role, content) VALUES (?,?,?);";
+  String INSERT_CHAT_HISTORY_NEW = "INSERT INTO chat_history (username, session_id, role, content) VALUES (?,?,?,?);";
   String LOAD_CHAT_HISTORY_BY_USERNAME = "SELECT * FROM chat_history WHERE username=? ORDER BY created_at ASC;";
   String LOAD_CHAT_HISTORY_BY_SESSION = "SELECT * FROM chat_history WHERE username=? AND session_id=? ORDER BY created_at ASC;";
   String LOAD_SESSIONS_BY_USERNAME = "SELECT DISTINCT session_id FROM chat_history WHERE username=? ORDER BY MIN(created_at) ASC;";
