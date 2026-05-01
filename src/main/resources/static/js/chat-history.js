@@ -214,6 +214,12 @@ function clearAllHistory() {
 var currentShareSessionId = null;
 var currentShareContent = null;
 
+function filterEmoji(input) {
+    if (!input) return '';
+    return input.replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g, '')
+                .replace(/[\u2600-\u26FF]|[\u2700-\u27BF]/g, '');
+}
+
 function showShareModal(sessionId, defaultTitle) {
     currentShareSessionId = sessionId;
     document.getElementById('shareSessionId').value = sessionId;
@@ -229,11 +235,12 @@ function showShareModal(sessionId, defaultTitle) {
                 var previewContent = '';
                 for (var i = 0; i < response.history.length; i++) {
                     var msg = response.history[i];
-                    var roleLabel = msg.role === 'user' ? '👤 用户' : '🤖 助手';
+                    var roleLabel = msg.role === 'user' ? '[用户]' : '[助手]';
+                    var previewRoleLabel = msg.role === 'user' ? '👤 用户' : '🤖 助手';
                     var messageContent = escapeHtml(msg.content);
-                    content += roleLabel + ':\n' + msg.content + '\n\n';
+                    content += roleLabel + ':\n' + filterEmoji(msg.content) + '\n\n';
                     previewContent += '<div class="preview-message">';
-                    previewContent += '<div class="preview-role">' + roleLabel + '</div>';
+                    previewContent += '<div class="preview-role">' + previewRoleLabel + '</div>';
                     previewContent += '<div class="preview-content">' + formatMessage(msg.content) + '</div>';
                     previewContent += '</div>';
                 }

@@ -1,7 +1,7 @@
-create database `spring_boot` DEFAULT CHARACTER SET utf8
-  DEFAULT COLLATE utf8_general_ci;
+create database `spring_boot` DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_unicode_ci;
   USE spring_boot;
-CREATE TABLE IF NOT EXISTS users (username VARCHAR(255) NOT NULL PRIMARY KEY, password VARCHAR(255) NOT NULL, role VARCHAR(255) NOT NULL, is_paid TINYINT(1) DEFAULT 0);
+CREATE TABLE IF NOT EXISTS users (username VARCHAR(255) NOT NULL PRIMARY KEY, password VARCHAR(255) NOT NULL, role VARCHAR(255) NOT NULL, is_paid TINYINT(1) DEFAULT 0) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO users (username, password, role, is_paid) VALUES 
 ('demo', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5E', 'ROLE_USER', 1),
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS chat_history (
     role VARCHAR(50) NOT NULL,
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS courses (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS courses (
     image_url VARCHAR(500),
     video_url VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS chapters (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS chapters (
     description TEXT,
     sort_order INT DEFAULT 0,
     INDEX idx_course_id (course_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO courses (name, description, image_url, video_url) VALUES 
 ('Spring Boot 入门教程', '从零开始学习 Spring Boot，掌握核心概念和基本用法', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Spring%20Boot%20course%20logo%20modern%20tech%20design&image_size=square', 'https://example.com/video1.mp4'),
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS community_posts (
     source_session_id VARCHAR(255),
     INDEX idx_username (username),
     INDEX idx_created_at (created_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS comments (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS comments (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_post_id (post_id),
     INDEX idx_created_at (created_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO chat_history (username, session_id, role, content) VALUES 
 ('demo', 'session-test-001', 'user', '什么是 Spring Boot？'),
