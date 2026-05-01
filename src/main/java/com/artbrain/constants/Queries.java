@@ -35,7 +35,7 @@ public interface Queries {
   String LOAD_ALL_POSTS = "SELECT * FROM community_posts ORDER BY created_at DESC;";
   String LOAD_POST_BY_ID = "SELECT * FROM community_posts WHERE id=?;";
   String LOAD_POSTS_BY_USERNAME = "SELECT * FROM community_posts WHERE username=? ORDER BY created_at DESC;";
-  String SEARCH_POSTS = "SELECT * FROM community_posts WHERE MATCH(title, content) AGAINST(? IN NATURAL LANGUAGE MODE) ORDER BY created_at DESC;";
+  String SEARCH_POSTS = "SELECT * FROM community_posts WHERE title LIKE ? OR content LIKE ? ORDER BY created_at DESC;";
   String INCREMENT_VIEW_COUNT = "UPDATE community_posts SET view_count = view_count + 1 WHERE id=?;";
   String INCREMENT_COMMENT_COUNT = "UPDATE community_posts SET comment_count = comment_count + 1 WHERE id=?;";
   String DELETE_POST_BY_ID = "DELETE FROM community_posts WHERE id=? AND username=?;";
