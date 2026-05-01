@@ -23,6 +23,7 @@
         <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
         <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
         <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+        <a href="community" class="navbar-link"><span class="glyphicon glyphicon-globe"></span> 社区</a>
         <th:block th:if="${isPaid}">
             <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
         </th:block>
@@ -43,6 +44,43 @@
     <div class="sessions-container" id="sessionsContainer">
         <div class="loading-indicator">
             <span class="glyphicon glyphicon-time"></span> 正在加载历史会话...
+        </div>
+    </div>
+</div>
+
+<!-- 转发到社区模态框 -->
+<div class="modal fade" id="shareToCommunityModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+                <h4 class="modal-title">📤 转发到社区</h4>
+            </div>
+            <div class="modal-body">
+                <form id="sharePostForm">
+                    <div class="form-group">
+                        <label for="sharePostTitle">帖子标题 <span style="color: red;">*</span></label>
+                        <input type="text" class="form-control" id="sharePostTitle" name="title" 
+                               placeholder="请输入帖子标题..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>对话内容预览</label>
+                        <div class="content-preview" id="shareContentPreview">
+                            <p style="color: #777;">加载中...</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="shareSessionId" name="sessionId">
+                    <input type="hidden" id="shareContent" name="content">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" onclick="submitSharePost()">
+                    <span class="glyphicon glyphicon-share"></span> 发布到社区
+                </button>
+            </div>
         </div>
     </div>
 </div>

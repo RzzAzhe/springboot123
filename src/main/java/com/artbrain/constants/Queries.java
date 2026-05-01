@@ -30,4 +30,19 @@ public interface Queries {
   String LOAD_CHAPTERS_BY_COURSE_ID = "SELECT * FROM chapters WHERE course_id=? ORDER BY sort_order ASC;";
   String LOAD_CHAPTER_BY_ID = "SELECT * FROM chapters WHERE id=?;";
 
+  //community_posts table
+  String INSERT_COMMUNITY_POST = "INSERT INTO community_posts (username, title, content, source_session_id) VALUES (?,?,?,?);";
+  String LOAD_ALL_POSTS = "SELECT * FROM community_posts ORDER BY created_at DESC;";
+  String LOAD_POST_BY_ID = "SELECT * FROM community_posts WHERE id=?;";
+  String LOAD_POSTS_BY_USERNAME = "SELECT * FROM community_posts WHERE username=? ORDER BY created_at DESC;";
+  String SEARCH_POSTS = "SELECT * FROM community_posts WHERE MATCH(title, content) AGAINST(? IN NATURAL LANGUAGE MODE) ORDER BY created_at DESC;";
+  String INCREMENT_VIEW_COUNT = "UPDATE community_posts SET view_count = view_count + 1 WHERE id=?;";
+  String INCREMENT_COMMENT_COUNT = "UPDATE community_posts SET comment_count = comment_count + 1 WHERE id=?;";
+  String DELETE_POST_BY_ID = "DELETE FROM community_posts WHERE id=? AND username=?;";
+
+  //comments table
+  String INSERT_COMMENT = "INSERT INTO comments (post_id, username, content) VALUES (?,?,?);";
+  String LOAD_COMMENTS_BY_POST_ID = "SELECT * FROM comments WHERE post_id=? ORDER BY created_at ASC;";
+  String DELETE_COMMENT_BY_ID = "DELETE FROM comments WHERE id=? AND username=?;";
+
 }

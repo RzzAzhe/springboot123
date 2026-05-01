@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<head>
+    <meta charset="UTF-8"/>
+    <title>社区 - Spring Boot 功能演示</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link href="webjars/bootstrap/3.2.0/css/bootstrap.min.css"
+          rel="stylesheet" media="screen"/>
+    <link href="../static/css/styles.css"
+          th:href="@{css/styles.css}"
+          rel="stylesheet"
+          media="screen"/>
+</head>
+<body class="background"
+      style="background: url('../static/img/background.png') no-repeat center center fixed;"
+      th:style="'background: url(' + @{/img/background.png} + ') no-repeat center center fixed;'">
+<nav class="navbar">
+    <a href="/" class="navbar-brand-left">
+        <span class="glyphicon glyphicon-leaf"></span>
+        Spring Boot
+    </a>
+    <div class="navbar-links">
+        <a href="/" class="navbar-link"><span class="glyphicon glyphicon-home"></span> 首页</a>
+        <a href="profile" class="navbar-link"><span class="glyphicon glyphicon-user"></span> 个人信息</a>
+        <a href="chat-history" class="navbar-link"><span class="glyphicon glyphicon-book"></span> 历史对话</a>
+        <a href="community" class="navbar-link active"><span class="glyphicon glyphicon-globe"></span> 社区</a>
+        <th:block th:if="${isPaid}">
+            <a href="my-courses" class="navbar-link"><span class="glyphicon glyphicon-education"></span> 我的课程</a>
+        </th:block>
+        <th:block th:unless="${isPaid}">
+            <a href="buy-course" class="navbar-link"><span class="glyphicon glyphicon-shopping-cart"></span> 购买课程</a>
+        </th:block>
+        <a href="logout" class="navbar-link"><span class="glyphicon glyphicon-log-in"></span> 退出登录</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="community-header">
+        <h2 class="centered">🌐 Spring Boot 学习社区</h2>
+        <p class="community-subtitle">分享知识，共同成长 - 在这里交流 Spring Boot 学习心得</p>
+    </div>
+
+    <div class="search-section">
+        <div class="search-container">
+            <form action="/community" method="get" class="search-form">
+                <div class="input-group">
+                    <input type="text" class="form-control search-input" id="searchInput" name="keyword" 
+                           placeholder="搜索帖子内容..." th:value="${keyword}">
+                    <span class="input-group-btn">
+                        <button class="btn btn-primary search-btn" type="submit">
+                            <span class="glyphicon glyphicon-search"></span> 搜索
+                        </button>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="community-layout">
+        <div class="main-content">
+            <div class="posts-header">
+                <span class="posts-title">📝 最新帖子</span>
+                <button class="btn btn-primary create-post-btn" onclick="showCreatePostModal()">
+                    <span class="glyphicon glyphicon-pencil"></span> 发布新帖
+                </button>
+            </div>
+
+            <div class="posts-container" id="postsContainer">
+                <th:block th:if="${posts != null and !posts.isEmpty()}">
+                    <th:block th:each="post : ${posts}">
+                        <div class="post-card" th:onclick="'window.location.href=\'/community/post/' + ${post.id} + '\''">
+                            <div class="post-card-header">
+                                <h3 class="post-title" th:text="${post.title}">帖子标题</h3>
+                            </div>
+                            <div class="post-card-content" th:text="${#strings.abbreviate(post.content, 200)}">
+                                帖子内容摘要...
+                            </div>
+                            <div class="post-card-footer">
+                                <div class="post-meta">
+                                    <span class="post-author">
+                                        <span class="glyphicon glyphicon-user"></span> 
+                                        <span th:text="${post.username}">作者</span>
+                                    </span>
+                                    <span class="post-time">
+                                        <span class="glyphicon glyphicon-time"></span> 
+                                        <span th:text="${#dates.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">2024-01-01 12:00</span>
+                                    </span>
+                                </div>
+                                <div class="post-stats">
+                                    <span class="post-views">
+                                        <span class="glyphicon glyphicon-eye-open"></span> 
+                                        <span th:text="${post.viewCount}">0</span> 浏览
+                                    </span>
+                                    <span class="post-comments">
+                                        <span class="glyphicon glyphicon-comment"></span> 
+                                        <span th:text="${post.commentCount}">0</span> 评论
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </th:block>
+                </th:block>
+                <th:block th:if="${posts == null or posts.isEmpty()}">
+                    <div class="empty-posts">
+                        <div class="empty-icon">📭</div>
+                        <div class="empty-text">暂无帖子</div>
+                        <div class="empty-hint">快来发布第一篇帖子吧！</div>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+
+        <div class="side-content">
+            <div class="sidebar-card">
+                <div class="sidebar-header">
+                    <span class="sidebar-title">📊 社区统计</span>
+                </div>
+                <div class="sidebar-content">
+                    <div class="stat-item">
+                        <span class="stat-icon">📝</span>
+                        <span class="stat-label">总帖子数</span>
+                        <span class="stat-value" th:text="${posts != null ? posts.size() : 0}">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">💬</span>
+                        <span class="stat-label">热门讨论</span>
+                        <span class="stat-value">Spring Boot</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-header">
+                    <span class="sidebar-title">🔥 热门话题</span>
+                </div>
+                <div class="sidebar-content">
+                    <div class="hot-topic">
+                        <span class="topic-rank">1</span>
+                        <span class="topic-text">Spring Boot 自动配置</span>
+                    </div>
+                    <div class="hot-topic">
+                        <span class="topic-rank">2</span>
+                        <span class="topic-text">Thymeleaf 模板引擎</span>
+                    </div>
+                    <div class="hot-topic">
+                        <span class="topic-rank">3</span>
+                        <span class="topic-text">JPA vs MyBatis</span>
+                    </div>
+                    <div class="hot-topic">
+                        <span class="topic-rank">4</span>
+                        <span class="topic-text">事务管理</span>
+                    </div>
+                    <div class="hot-topic">
+                        <span class="topic-rank">5</span>
+                        <span class="topic-text">RESTful API</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-header">
+                    <span class="sidebar-title">💡 学习提示</span>
+                </div>
+                <div class="sidebar-content">
+                    <p class="tip-text">
+                        在社区中分享您的学习心得，可以帮助更多人，同时也能加深自己的理解！
+                    </p>
+                    <p class="tip-text">
+                        您还可以将历史对话中的内容转发到社区，与大家一起讨论。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 创建帖子模态框 -->
+<div class="modal fade" id="createPostModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+                <h4 class="modal-title">📝 发布新帖</h4>
+            </div>
+            <div class="modal-body">
+                <form id="createPostForm">
+                    <div class="form-group">
+                        <label for="postTitle">帖子标题</label>
+                        <input type="text" class="form-control" id="postTitle" name="title" 
+                               placeholder="请输入帖子标题..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">帖子内容</label>
+                        <textarea class="form-control post-content-textarea" id="postContent" name="content" 
+                                  placeholder="请输入帖子内容..." rows="10" required></textarea>
+                    </div>
+                    <input type="hidden" id="sourceSessionId" name="sourceSessionId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" onclick="submitPost()">发布</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+<script src="webjars/jquery/2.1.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+<script src="../static/js/community.js" th:src="@{js/community.js}"></script>
+</html>
