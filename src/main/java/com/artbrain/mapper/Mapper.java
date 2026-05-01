@@ -29,6 +29,7 @@ public class Mapper {
     ChatHistory chatHistory = new ChatHistory();
     chatHistory.setId(rs.getLong("id"));
     chatHistory.setUsername(rs.getString("username"));
+    chatHistory.setSessionId(rs.getString("session_id"));
     chatHistory.setRole(rs.getString("role"));
     chatHistory.setContent(rs.getString("content"));
     chatHistory.setCreatedAt(rs.getTimestamp("created_at"));
